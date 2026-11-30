@@ -82,7 +82,7 @@ export const reference = {
   },
   vietqr: {
     name: "VietQR",
-    props: 'bankBin="970436" accountNumber="0000000123" amount={1500000n}',
+    props: 'bankBin="970436" accountNumber="0000000123" amount={1500000}',
     variant:
       'bankBin="970436" accountNumber="0000000123" description="DEMO" size={256}',
     en: "Generate NAPAS247 account-transfer instructions with a CRC-16 checksum. Keep leading zeros in account numbers. Download the locally rendered code as SVG or PNG. Payment confirmation must come from the bank.",

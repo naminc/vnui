@@ -70,3 +70,7 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] `npm view` confirmed `@naminc/vnui@0.1.1` with the `latest` dist-tag. Downloaded the published tarball and verified that its Bank Selector source predates the composite-input CSS fix.
 - [x] Updated the website changelog and homepage release label to show the published `0.1.1`; the changelog identifies the later visual fix as Unreleased for npm.
 - [x] Formatting, lint, strict typecheck, 52 unit tests, 32-page production build and 14 Playwright tests passed after the release-label update.
+
+## VietQR documentation example — 2026-12-01
+
+- [x] Replaced the `1500000n` BigInt literal in the VietQR preview code with the equivalent supported number literal. Currency Input examples retain BigInt because that component returns BigInt values. Formatting, lint, typecheck and the 32-page production build passed; the exported VietQR page contains no `1500000n` suffix.
