@@ -26,8 +26,8 @@ export function LunarDatePicker(
       const l = gregorianToLunar(v);
       result =
         [l.day, l.month, l.year].join(" / ") +
-        (l.leap ? " · tháng nhuận" : "") +
-        " ÂL";
+        (l.leap ? (vi ? " · tháng nhuận" : " · leap month") : "") +
+        (vi ? " ÂL" : " Lunar");
     } catch {
       invalid = true;
     }
@@ -48,7 +48,11 @@ export function LunarDatePicker(
         onChange={(e) => set(e.target.value)}
       />
       <output id={id + "-result"} aria-live="polite">
-        {invalid ? "Choose a date from " + min + " to " + max : result}
+        {invalid
+          ? vi
+            ? "Chọn ngày từ " + min + " đến " + max
+            : "Choose a date from " + min + " to " + max
+          : result}
       </output>
       <button
         className="vn-apply"

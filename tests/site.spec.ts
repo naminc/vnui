@@ -23,12 +23,19 @@ test("chooses a leap lunar month and emits its Gregorian civil date", async ({
 }) => {
   await page.goto("/docs/components/lunar-date-picker/");
   await page.getByRole("button", { name: "Enter lunar date" }).click();
+  const leapMonth = page.getByLabel("Leap month");
+  const leapBox = await leapMonth.boundingBox();
+  expect(leapBox).not.toBeNull();
+  expect(leapBox!.width).toBeLessThanOrEqual(20);
+  expect(leapBox!.height).toBeLessThanOrEqual(20);
+  await expect(page.locator(".vn-lunar-leap")).toHaveCSS("display", "flex");
   await page.getByLabel("Lunar year").fill("2023");
   await page.getByLabel("Lunar month", { exact: true }).fill("2");
   await page.getByLabel("Lunar day").fill("1");
-  await page.getByLabel("Leap month").check();
+  await leapMonth.check();
   await page.getByRole("button", { name: "Apply date" }).click();
   await expect(page.getByLabel("Gregorian date")).toHaveValue("2023-03-22");
+  await expect(page.locator("output")).toContainText("leap month");
 });
 test("copies the local installation command", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);

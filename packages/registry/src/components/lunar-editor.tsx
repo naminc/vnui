@@ -40,12 +40,12 @@ export function LunarEditor({
           </label>
         ))}
       </div>
-      <label>
+      <label className="vn-lunar-leap">
         <input
           type="checkbox"
           checked={draft.leap}
           onChange={(e) => setDraft({ ...draft, leap: e.target.checked })}
-        />{" "}
+        />
         {vi ? "Tháng nhuận" : "Leap month"}
       </label>
       <button
