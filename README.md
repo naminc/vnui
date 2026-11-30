@@ -97,7 +97,7 @@ pnpm exec playwright install chromium
 pnpm e2e
 ```
 
-The web dev and build scripts regenerate registry artifacts automatically. Static shadcn items are served at /r/<component>.json. Under local development, for example, an initialized shadcn consumer can use `pnpm dlx shadcn@latest add http://localhost:3000/r/phone-input.json`.
+The web dev and build scripts regenerate registry artifacts automatically. The public shadcn catalog is at https://vnui.vercel.app/r/registry.json, with items at `/r/<component>.json`. An initialized shadcn consumer can run `pnpm dlx shadcn@latest add https://vnui.vercel.app/r/phone-input.json`. For local development, use `http://localhost:3000/r/phone-input.json`.
 
 ## Coverage and contribution
 
