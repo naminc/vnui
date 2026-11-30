@@ -1,0 +1,21 @@
+{
+  "name": "@vnui/registry",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./components/*": "./src/components/*.tsx",
+    "./lib/*": "./src/lib/*.ts",
+    "./data/*": "./src/data/*.ts"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@types/qrcode": "1.5.6",
+    "react": "19.3.1",
+    "@types/react": "19.3.3"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

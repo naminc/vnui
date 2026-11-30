@@ -1,0 +1,32 @@
+{
+  "name": "vnui-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "pnpm registry && pnpm --filter @vnui/web dev",
+    "registry": "node scripts/registry.mjs",
+    "build": "pnpm registry && pnpm --filter @vnui/web build",
+    "typecheck": "pnpm --filter @vnui/web exec next typegen && tsc -p apps/web --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "cli": "node packages/cli/bin.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.4.6",
+    "prettier": "3.10.1",
+    "typescript": "~6.0.0",
+    "vitest": "5.1.2"
+  }
+}

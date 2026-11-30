@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+pnpm-lock.yaml
+packages/cli/registry
+apps/web/public/r
+next-env.d.ts
+*.tsbuildinfo
+playwright-report
+apps/web/public/sources
+apps/web/public/vietnam.svg
+test-results
+packages/registry/src/data/addresses*

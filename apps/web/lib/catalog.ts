@@ -1,0 +1,68 @@
+export const catalog = [
+  [
+    "currency-input",
+    "Currency Input",
+    "Tiền tệ",
+    "Format Vietnamese đồng with exact integer amounts.",
+    "Định dạng số tiền đồng Việt Nam.",
+    "Finance",
+  ],
+  [
+    "phone-input",
+    "Phone Input",
+    "Số điện thoại",
+    "Format and normalize Vietnamese phone numbers.",
+    "Định dạng và chuẩn hóa số điện thoại Việt Nam.",
+    "Forms",
+  ],
+  [
+    "bank-selector",
+    "Bank Selector",
+    "Chọn ngân hàng",
+    "Find a bank by name, abbreviation or BIN.",
+    "Tìm theo tên, tên viết tắt hoặc mã BIN.",
+    "Finance",
+  ],
+  [
+    "address-picker",
+    "Address Picker",
+    "Chọn địa chỉ",
+    "Search provinces and wards in a local dataset.",
+    "Tra cứu tỉnh thành, phường xã bằng dữ liệu cục bộ.",
+    "Forms",
+  ],
+  [
+    "vietqr",
+    "VietQR",
+    "VietQR",
+    "Generate a bank transfer QR code on your device.",
+    "Tạo mã QR chuyển khoản ngay trên thiết bị.",
+    "Finance",
+  ],
+  [
+    "tax-code-input",
+    "Tax Code Input",
+    "Mã số thuế",
+    "Check the format of Vietnamese tax identifiers.",
+    "Kiểm tra định dạng mã số thuế Việt Nam.",
+    "Forms",
+  ],
+  [
+    "lunar-date-picker",
+    "Lunar Date Picker",
+    "Chọn ngày âm lịch",
+    "Convert calendar dates in Vietnam time.",
+    "Chuyển đổi ngày âm dương theo múi giờ Việt Nam.",
+    "Dates",
+  ],
+  [
+    "vietnamese-search",
+    "Vietnamese Search",
+    "Tìm kiếm tiếng Việt",
+    "Match Vietnamese text with or without accents.",
+    "Tìm kiếm tiếng Việt có dấu hoặc không dấu.",
+    "Search",
+  ],
+] as const;
+export type Slug = (typeof catalog)[number][0];
+export const entry = (slug: string) => catalog.find((row) => row[0] === slug);

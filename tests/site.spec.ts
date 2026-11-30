@@ -1,0 +1,152 @@
+import { test, expect } from "@playwright/test";
+test("search shortcut, docs tabs and language navigation", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Control+k");
+  const box = page.getByRole("dialog");
+  await expect(box).toBeVisible();
+  await box.getByRole("textbox").fill("Phone Input");
+  await box.getByRole("link", { name: "Phone Input" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Phone Input", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("tab", { name: "Code", exact: true }).click();
+  await expect(page.getByRole("tabpanel")).toContainText(
+    "import { PhoneInput }",
+  );
+  await page.getByRole("link", { name: "Tiếng Việt" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Số điện thoại",
+  );
+});
+test("chooses a leap lunar month and emits its Gregorian civil date", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/lunar-date-picker/");
+  await page.getByRole("button", { name: "Enter lunar date" }).click();
+  await page.getByLabel("Lunar year").fill("2023");
+  await page.getByLabel("Lunar month", { exact: true }).fill("2");
+  await page.getByLabel("Lunar day").fill("1");
+  await page.getByLabel("Leap month").check();
+  await page.getByRole("button", { name: "Apply date" }).click();
+  await expect(page.getByLabel("Gregorian date")).toHaveValue("2023-03-22");
+});
+test("copies the local installation command", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await page.locator(".command").getByRole("button", { name: "Copy" }).click();
+  await expect(page.locator(".command")).toContainText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "vnui add phone-input",
+  );
+});
+test("native validation rejects out-of-range amounts and malformed phone numbers", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const amount = page.getByRole("textbox", { name: "Amount", exact: true });
+  await amount.fill("-1");
+  await expect(amount).toHaveAttribute("aria-invalid", "true");
+  expect(
+    await amount.evaluate((input: HTMLInputElement) => input.checkValidity()),
+  ).toBe(false);
+  const phone = page.getByRole("textbox", { name: "Phone number" });
+  await phone.fill("123");
+  await phone.blur();
+  await expect(phone).toHaveAttribute("aria-invalid", "true");
+  await phone.fill("+84912345678");
+  expect(
+    await phone.evaluate((input: HTMLInputElement) => input.checkValidity()),
+  ).toBe(true);
+});
+test("bank selection works from the keyboard and updates BIN", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const bank = page.getByRole("combobox", { name: "Select bank" });
+  await bank.fill("dau tu");
+  await bank.press("Enter");
+  await expect(bank).toHaveValue("BIDV");
+  await expect(page.locator(".bank-selector .sample-output")).toContainText(
+    "970418",
+  );
+});
+test("address cascade clears ward and restricts available results", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/address-picker/");
+  const province = page.getByRole("combobox", {
+      name: "Province or municipality",
+    }),
+    ward = page.getByRole("combobox", { name: "Ward or commune" });
+  await expect(ward).toHaveValue(/Ba Đình/);
+  await province.fill("da nang");
+  await province.press("Enter");
+  await expect(ward).toHaveValue("");
+  await ward.fill("hai chau");
+  await ward.press("Enter");
+  await expect(ward).toHaveValue(/Hải Châu/);
+});
+test("currency maintains precision and insertion point", async ({ page }) => {
+  await page.goto("/");
+  const field = page.getByRole("textbox", { name: "Amount", exact: true });
+  await field.fill("12345678901234567890");
+  await expect(field).toHaveValue("12.345.678.901.234.567.890");
+  await field.evaluate((e: HTMLInputElement) => e.setSelectionRange(4, 4));
+  await field.press("8");
+  await expect(field).toHaveValue("123.845.678.901.234.567.890");
+  await expect
+    .poll(() => field.evaluate((e: HTMLInputElement) => e.selectionStart))
+    .toBe(5);
+});
+test("local QR updates and SVG and PNG downloads", async ({ page }) => {
+  const external: string[] = [];
+  page.on("request", (r) => {
+    if (
+      /^https?:/.test(r.url()) &&
+      !r.url().startsWith("http://127.0.0.1:4188/")
+    )
+      external.push(r.url());
+  });
+  await page.goto("/docs/components/vietqr/");
+  const img = page.getByRole("img", {
+    name: "Bank transfer payment instructions",
+  });
+  await expect(img).toBeVisible();
+  for (const name of ["SVG", "Download PNG"]) {
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("link", { name, exact: true }).click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(/vietqr\.(png|svg)/);
+  }
+  await page.getByRole("textbox", { name: "Account", exact: true }).fill("");
+  await expect(img).toHaveCount(0);
+  await expect(
+    page.getByRole("alert").filter({ hasText: /account/i }),
+  ).toBeVisible();
+  expect(external).toEqual([]);
+});
+test("mobile navigation, layout and persistent theme", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+  await page.getByRole("button", { name: "Toggle color theme" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Toggle navigation" }).click();
+  await page
+    .locator(".mobile-links")
+    .getByRole("link", { name: "Documentation" })
+    .click();
+  await page.getByRole("button", { name: "Documentation menu" }).click();
+  await page
+    .locator(".side")
+    .getByRole("link", { name: "Currency Input" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Currency Input",
+  );
+});

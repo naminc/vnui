@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+test-results/
+playwright-report/
+*.tgz
+.env*
+!.env.example
+packages/cli/registry/
+apps/web/public/r/
+apps/web/public/sources/
+apps/web/public/contributing.txt
+apps/web/public/license.txt
+packages/cli/LICENSE

@@ -1,0 +1,13 @@
+name: Feature request
+description: Propose an improvement
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Which user problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed behavior and alternatives

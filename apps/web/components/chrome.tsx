@@ -1,0 +1,218 @@
+"use client";
+import Link from "next/link";
+import { Input } from "./ui/input";
+import { useEffect, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import {
+  Search,
+  Sun,
+  Moon,
+  X,
+  Menu,
+  Check,
+  Copy,
+  Terminal,
+  Command,
+} from "lucide-react";
+import { catalog } from "@/lib/catalog";
+import { normalizeVietnamese } from "@vnui/registry/lib/search";
+import { usePathname } from "next/navigation";
+export function Wordmark() {
+  return (
+    <span className="wordmark">
+      <i className="brandmark" aria-hidden="true">
+        <b />
+        <b />
+        <b />
+      </i>
+      vn<span>/</span>ui
+    </span>
+  );
+}
+export function CopyButton({
+  text,
+  label = "Copy",
+}: {
+  text: string;
+  label?: string;
+}) {
+  const [state, set] = useState("");
+  return (
+    <button
+      className="icon copy"
+      aria-label={state || label}
+      title={state || label}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          set("Copied");
+        } catch {
+          set("Select and copy manually");
+        }
+        setTimeout(() => set(""), 1600);
+      }}
+    >
+      {state === "Copied" ? <Check /> : <Copy />}
+      <span className="sr-only" role="status">
+        {state}
+      </span>
+    </button>
+  );
+}
+export function CommandBox({ value }: { value: string }) {
+  return (
+    <div className="command">
+      <Terminal size={15} />
+      <code>{value}</code>
+      <CopyButton text={value} />
+    </div>
+  );
+}
+export function Header() {
+  const [open, setOpen] = useState(false),
+    [mobile, setMobile] = useState(false),
+    [query, setQuery] = useState("");
+  const path = usePathname();
+  const vi = path.startsWith("/vi/");
+  const docs = vi ? "/vi/docs" : "/docs";
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
+  const pages = [
+    [docs, vi ? "Tài liệu" : "Documentation"],
+    [docs + "/installation", vi ? "Cài đặt" : "Installation"],
+    [docs + "/components", vi ? "Thành phần" : "Components"],
+    [docs + "/cli", "CLI"],
+    ["/playground", "Playground"],
+    ["/changelog", "Changelog"],
+    ...catalog.map((r) => [docs + "/components/" + r[0], r[vi ? 2 : 1]]),
+  ];
+  const items = pages.filter((r) =>
+    normalizeVietnamese(r.join(" ")).includes(normalizeVietnamese(query)),
+  );
+  return (
+    <header>
+      <div className="nav wrap">
+        <Link aria-label="vn/ui home" href="/">
+          <Wordmark />
+        </Link>
+        <nav aria-label="Main navigation">
+          <Link href={docs}>Docs</Link>
+          <Link href={docs + "/components"}>Components</Link>
+          <Link href="/playground">Playground</Link>
+          <Link href="/changelog">Changelog</Link>
+        </nav>
+        <div className="nav-tools">
+          <Dialog.Root
+            open={open}
+            onOpenChange={(v) => {
+              setOpen(v);
+              setQuery("");
+            }}
+          >
+            <Dialog.Trigger
+              aria-label={vi ? "Tìm tài liệu" : "Search documentation"}
+              className="search-trigger"
+            >
+              <Search size={15} />
+              <span>{vi ? "Tìm tài liệu…" : "Search documentation…"}</span>
+              <kbd>
+                <Command size={10} /> K
+              </kbd>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="veil" />
+              <Dialog.Content
+                aria-describedby={undefined}
+                className="search-dialog"
+              >
+                <Dialog.Title>
+                  {vi ? "Tìm tài liệu" : "Search documentation"}
+                </Dialog.Title>
+                <div className="search-line">
+                  <Search size={17} />
+                  <Input
+                    autoFocus
+                    aria-label="Search pages"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={
+                      vi ? "Tên thành phần…" : "Find a page or component…"
+                    }
+                  />
+                  <Dialog.Close className="icon" aria-label="Close search">
+                    <X />
+                  </Dialog.Close>
+                </div>
+                <div className="search-results">
+                  {items.map(([url, title]) => (
+                    <Link key={url} href={url} onClick={() => setOpen(false)}>
+                      {title}
+                    </Link>
+                  ))}
+                  {!items.length && (
+                    <p>
+                      {vi ? "Không tìm thấy kết quả." : "No matching pages."}
+                    </p>
+                  )}
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+          <button
+            className="icon"
+            aria-label="Toggle color theme"
+            onClick={() => {
+              const t = document.documentElement.dataset.theme !== "light";
+              document.documentElement.dataset.theme = t ? "light" : "dark";
+              try {
+                localStorage.setItem("theme", t ? "light" : "dark");
+              } catch {}
+            }}
+          >
+            <Sun className="sun" />
+            <Moon className="moon" />
+          </button>
+          <button
+            aria-label="Toggle navigation"
+            aria-expanded={mobile}
+            className="icon mobile-nav"
+            onClick={() => setMobile(!mobile)}
+          >
+            <Menu />
+          </button>
+        </div>
+      </div>
+      {mobile && (
+        <div className="mobile-links">
+          {pages.slice(0, 6).map(([u, t]) => (
+            <Link key={u} href={u} onClick={() => setMobile(false)}>
+              {t}
+            </Link>
+          ))}
+        </div>
+      )}
+    </header>
+  );
+}
+export function Footer() {
+  return (
+    <footer>
+      <div className="wrap foot">
+        <Link href="/">
+          <Wordmark />
+        </Link>
+        <span>Built for Vietnam. Made for developers.</span>
+        <Link href="/docs">Docs</Link>
+        <a href="/license.txt">MIT License</a>
+      </div>
+    </footer>
+  );
+}
