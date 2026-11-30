@@ -6,6 +6,10 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
+# Local operating-system metadata
+.DS_Store
+Thumbs.db
+
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
@@ -77,8 +81,12 @@ web_modules/
 # Next.js build output
 .next
 out
+next-env.d.ts
 test-results/
 playwright-report/
+
+# Local Vercel project link and build metadata
+.vercel/
 
 # Nuxt.js build / generate output
 .nuxt

@@ -54,3 +54,8 @@ This file records completed milestones and the remaining release gates. Work in 
 ## Validation commands
 
 `pnpm install --frozen-lockfile`, `pnpm registry`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm e2e`. For a static preview, run `node scripts/preview.mjs`. For the package, run `npm pack --dry-run` in `packages/cli`.
+
+## Repository hygiene audit — 2026-12-01
+
+- [x] Reviewed tracked files, generated outputs and sensitive-file patterns. The 89 tracked files before this audit included no environment files, logs, tarballs, build output or secrets. The lockfile and address source are intentional tracked inputs.
+- [x] Stopped tracking generated `apps/web/next-env.d.ts` and ignored local `.vercel/` metadata. Deleted the local declaration file once; `pnpm typecheck` regenerated it and strict TypeScript passed. Formatting, lint and the 32-page production build passed without reintroducing the file into Git.
