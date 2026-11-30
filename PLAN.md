@@ -59,3 +59,8 @@ This file records completed milestones and the remaining release gates. Work in 
 
 - [x] Reviewed tracked files, generated outputs and sensitive-file patterns. The 89 tracked files before this audit included no environment files, logs, tarballs, build output or secrets. The lockfile and address source are intentional tracked inputs.
 - [x] Stopped tracking generated `apps/web/next-env.d.ts` and ignored local `.vercel/` metadata. Deleted the local declaration file once; `pnpm typecheck` regenerated it and strict TypeScript passed. Formatting, lint and the 32-page production build passed without reintroducing the file into Git.
+
+## Component showcase alignment — 2026-12-01
+
+- [x] Reproduced the nested inner border in the Bank Selector preview. The generic input selector overrode the composite entry rule, also affecting Phone Input and Currency Input. Scoped the inner-input rule so the outer entry owns the border and height; reviewed the rendered light theme and added a browser regression check for all three inputs.
+- [x] Formatting, lint, typecheck, 52 unit tests, 32-page production build and 13 Playwright tests passed. A 13-file `@naminc/vnui@0.1.1` pack dry run includes the updated component source. The site can receive this fix through the Git deployment; the npm-distributed source will receive it with the prepared `0.1.1` release after separate approval.

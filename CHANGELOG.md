@@ -2,7 +2,7 @@
 
 ## 0.1.1 · Unreleased
 
-Prepared a package metadata patch: the npm README describes the published package, the bundled registry catalog uses the production website as its homepage, and the package homepage points to the website. No component API or behavior changes.
+Prepared a package patch: the npm README describes the published package, the bundled registry catalog uses the production website as its homepage, and the package homepage points to the website. Composite inputs now have one aligned outer border in the component showcase and installed source. No component API changes.
 
 ## 0.1.0 · 2026-11-30
 

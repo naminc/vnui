@@ -169,6 +169,23 @@ test("bank selection works from the keyboard and updates BIN", async ({
     "970418",
   );
 });
+test("composite inputs use one aligned outer border", async ({ page }) => {
+  await page.goto("/");
+  for (const component of ["currency-input", "phone-input", "bank-selector"]) {
+    const entry = page.locator(`.${component} .vn-entry`).first();
+    const input = entry.locator("input:not([type='hidden'])");
+    await expect(input).toHaveCSS("border-top-width", "0px");
+    await expect(input).toHaveCSS("border-radius", "0px");
+    const outer = await entry.boundingBox();
+    const inner = await input.boundingBox();
+    expect(outer).not.toBeNull();
+    expect(inner).not.toBeNull();
+    expect(inner!.y).toBeGreaterThanOrEqual(outer!.y);
+    expect(inner!.y + inner!.height).toBeLessThanOrEqual(
+      outer!.y + outer!.height,
+    );
+  }
+});
 test("address cascade clears ward and restricts available results", async ({
   page,
 }) => {
