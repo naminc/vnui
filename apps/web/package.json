@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build --webpack && node ../../scripts/flatten-rsc.mjs"
+    "dev": "node ../../scripts/registry.mjs && next dev",
+    "build": "node ../../scripts/registry.mjs && next build --webpack && node ../../scripts/flatten-rsc.mjs"
   },
   "dependencies": {
     "@vnui/registry": "workspace:*",

@@ -7,9 +7,9 @@
     "node": ">=22.14"
   },
   "scripts": {
-    "dev": "pnpm registry && pnpm --filter @vnui/web dev",
+    "dev": "pnpm --filter @vnui/web dev",
     "registry": "node scripts/registry.mjs",
-    "build": "pnpm registry && pnpm --filter @vnui/web build",
+    "build": "pnpm --filter @vnui/web build",
     "typecheck": "pnpm --filter @vnui/web exec next typegen && tsc -p apps/web --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",

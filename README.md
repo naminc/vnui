@@ -97,7 +97,7 @@ pnpm exec playwright install chromium
 pnpm e2e
 ```
 
-Registry artifacts are generated on demand. Static shadcn items are served at /r/<component>.json after running pnpm registry. Under local development, for example, an initialized shadcn consumer can use `pnpm dlx shadcn@latest add http://localhost:3000/r/phone-input.json`.
+The web dev and build scripts regenerate registry artifacts automatically. Static shadcn items are served at /r/<component>.json. Under local development, for example, an initialized shadcn consumer can use `pnpm dlx shadcn@latest add http://localhost:3000/r/phone-input.json`.
 
 ## Coverage and contribution
 
