@@ -40,7 +40,7 @@ export default function Home() {
                 Browse Components
               </Link>
             </div>
-            <CommandBox value="vnui add phone-input" />
+            <CommandBox value="npx @naminc/vnui@latest init" />
           </div>
           <div
             className="hero-art"

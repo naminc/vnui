@@ -57,8 +57,8 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
     api: "API",
     accessibility: tr("Accessibility", "Trợ năng"),
     requirements: tr("Requirements", "Yêu cầu"),
-    package: tr("Pack the CLI", "Đóng gói CLI"),
-    install: tr("Install a component", "Cài thành phần"),
+    package: tr("Install from npm", "Cài từ npm"),
+    install: tr("Local archive", "Gói cục bộ"),
     commands: tr("Commands", "Các lệnh"),
     configuration: tr("Configuration", "Cấu hình"),
     directory: tr("Components", "Thành phần"),
@@ -87,14 +87,14 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
             {heading("installation")}
             <p>
               <Link className="under" href={root + "/installation"}>
-                {tr("Install the local CLI", "Cài CLI cục bộ")}
+                {tr("Initialize vn/ui", "Khởi tạo vn/ui")}
               </Link>
               {tr(
-                " in your app, then run this command.",
-                " trong ứng dụng rồi chạy lệnh sau.",
+                " in your app, then add this component.",
+                " trong ứng dụng rồi thêm thành phần này.",
               )}
             </p>
-            <Code text={"npx --no-install vnui add " + row[0]} />
+            <Code text={"npx @naminc/vnui@latest add " + row[0]} />
             {heading("variants")}
             <p>{vi ? rec.vi : rec.en}</p>
             <Code text={`<${rec.name} ${rec.variant} />`} />
@@ -173,41 +173,34 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
             {heading("requirements")}
             <p>
               {tr(
-                "Use Node.js 22.14 or later, Corepack and a React 19 TypeScript app with CSS imports and an ES2020 or newer target. The following commands build the CLI from this checkout.",
-                "Dùng Node.js từ 22.14, Corepack và ứng dụng React 19 với TypeScript, hỗ trợ nhập CSS và target từ ES2020. Các lệnh sau đóng gói CLI từ kho mã hiện tại.",
+                "Use Node.js 22.14 or later and a React 19 TypeScript app with CSS imports and an ES2020 or newer target.",
+                "Dùng Node.js từ 22.14 và ứng dụng React 19 với TypeScript, hỗ trợ nhập CSS và target từ ES2020.",
               )}
             </p>
             {heading("package")}
-            <Code text={pack} />
-            {heading("install")}
             <p>
               {tr(
-                "Run these commands in your app. Replace the archive path with the actual path printed by npm pack. The CLI copies editable source into your project.",
-                "Chạy trong thư mục ứng dụng. Thay đường dẫn bằng vị trí tệp do npm pack tạo. CLI sao chép mã nguồn để bạn chỉnh sửa.",
-              )}
-            </p>
-            <Code text={install} />
-            <p>
-              {tr(
-                "The @naminc/vnui npm release is pending. Use the local archive for this version.",
-                "Phiên bản này dùng gói cục bộ trong khi chờ phát hành trên npm.",
-              )}
-            </p>
-            <h2>{tr("After the npm release", "Sau khi phát hành trên npm")}</h2>
-            <p>
-              {tr(
-                "Once the published package is verified with npm view @naminc/vnui version, use these commands in your React TypeScript app. The CLI command remains vnui.",
-                "Sau khi xác minh gói đã phát hành bằng npm view @naminc/vnui version, hãy chạy các lệnh sau trong ứng dụng React TypeScript. Lệnh CLI vẫn là vnui.",
+                "@naminc/vnui 0.1.0 is public on npm. Run these commands in your app. The CLI copies editable source into your project and installs the required dependencies.",
+                "@naminc/vnui 0.1.0 đã phát hành công khai trên npm. Chạy các lệnh sau trong ứng dụng. CLI sao chép mã nguồn để bạn chỉnh sửa và cài các phụ thuộc cần thiết.",
               )}
             </p>
             <Code text={publicInstall} />
+            {heading("install")}
+            <p>
+              {tr(
+                "For offline development, pack the CLI from this checkout. Replace the archive path with the file printed by npm pack.",
+                "Để phát triển cục bộ, đóng gói CLI từ kho mã này. Thay đường dẫn bằng tên tệp do npm pack in ra.",
+              )}
+            </p>
+            <Code text={pack} />
+            <Code text={install} />
           </>
         ) : segment === "cli" ? (
           <>
             {heading("commands")}
             <Code
               text={
-                "npx --no-install vnui list\nnpx --no-install vnui init\nnpx --no-install vnui add address-picker bank-selector"
+                "npx @naminc/vnui@latest list\nnpx @naminc/vnui@latest init\nnpx @naminc/vnui@latest add address-picker bank-selector"
               }
             />
             {heading("configuration")}

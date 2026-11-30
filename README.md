@@ -21,7 +21,17 @@ Open http://localhost:3000. English documentation starts at /docs and Vietnamese
 
 ## Install components in another app
 
-The CLI works from this checkout or a locally packed archive. A public npm release has not been made. From the workspace root:
+The public package is `@naminc/vnui`; the installed CLI command is `vnui`. In a React 19 TypeScript app with CSS imports and an ES2020 or newer target, run:
+
+```sh
+npx @naminc/vnui@latest init
+npx @naminc/vnui@latest add phone-input currency-input
+npx @naminc/vnui@latest list
+```
+
+The CLI copies editable source into your project. Inspect `vnui.json` for the resolved installation path. Existing shadcn component aliases are read from `components.json` and resolved using `tsconfig.json`. Existing edited files require confirmation; `--overwrite` is the explicit automation flag.
+
+For local development from the workspace root:
 
 ```sh
 pnpm registry
@@ -30,11 +40,11 @@ pnpm cli add phone-input currency-input --cwd ../my-react-app
 pnpm cli list
 ```
 
-Alternatively, run `npm pack` in packages/cli after building the registry. Install the resulting archive as a dev dependency in the consumer, then run `npx --no-install vnui init` and `npx --no-install vnui add phone-input`. The consumer needs React 19, TypeScript, ES2020 or later and support for CSS imports. Inspect vnui.json for the resolved installation path. Existing shadcn component aliases are read from components.json and resolved using tsconfig.json. An existing edited file requires confirmation. The explicit automation flag is --overwrite.
+Alternatively, run `npm pack` in `packages/cli` after building the registry. Install the resulting archive as a dev dependency in the consumer, then run `npx --no-install vnui init` and `npx --no-install vnui add phone-input`.
 
-The unscoped `vnui` name was rejected by npm because it is too similar to an existing package. The release package is `@naminc/vnui`; its CLI command remains `vnui`. After publication is verified with `npm view @naminc/vnui version`, consumers can use `npx @naminc/vnui@latest init`, `npx @naminc/vnui@latest list` and `npx @naminc/vnui@latest add phone-input`. These are release instructions, not a claim that the package is already available on npm.
+The unscoped `vnui` name was rejected by npm because it is too similar to an existing package. Use the scoped package name in `npx` commands.
 
-The npm package is built from `packages/cli`. Check `npm pack --dry-run` there, then authenticate with npm and publish only with release approval. Publishing a version is permanent in npm's version namespace. Update this page and the website installation guide after a successful public smoke test.
+The npm package is built from `packages/cli`. For future releases, check `npm pack --dry-run` there, authenticate with npm and publish only with release approval. A published package version cannot be reused.
 
 ## Components
 

@@ -29,10 +29,13 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] A later `npm publish --dry-run` exposed npm 11's bin-path normalization warning. The CLI bin path now uses npm's normalized `bin.mjs` form. A second dry run had no metadata correction warning, and a newly packed tarball installed and ran `npx --no-install vnui list` successfully.
 - [x] A real publish attempt for unscoped `vnui` returned npm E403: its name is too similar to the existing `vn-ui` package. The release package was renamed to `@naminc/vnui`, preserving the `vnui` executable. Public installation instructions now use the scoped name.
 - [x] Scoped-package dry run contained 13 files. The new tarball installed into an independent project and ran `vnui list`. Formatting, lint, typecheck, 52 unit tests, a 32-page production build and 11 browser tests passed after the scoped-name update.
+- [x] The maintainer published `@naminc/vnui@0.1.0`. After npm's processing delay, `npm view` returned version `0.1.0` with `latest` tag and `npm access get status` returned `public`. `npx --yes @naminc/vnui@latest list` listed all eight components from the public registry.
+- [x] Public npm `init` and `add phone-input` succeeded in a new React/TypeScript project and strict TypeScript passed. Repository and site instructions now lead with the public package. Formatting, lint, 52 unit tests, strict typecheck, 32-page build and 11 Playwright tests passed after documentation changes.
 
 ## Publication gates
 
-- `npm whoami` now returns `naminc`. `npm view @naminc/vnui version --json` returned E404 at the time of the scoped-name check. That check does not reserve the name. The maintainer must complete npm's browser authorization or 2FA challenge and explicitly approve the scoped publication. The rejected unscoped name must not be retried.
+- The initial npm release is complete. Do not retry publication of `0.1.0`; future package changes require a new version and release approval. The rejected unscoped `vnui` name must not be retried.
+- The `0.1.0` tarball contains the package README as it stood at publication, so its npm page still describes the release as pending. The source README now reflects the public release; updating the npm page requires a future package version.
 - Set the actual production `SITE_URL` before producing public web artifacts. The site has not been deployed.
 - Manual screen reader and Safari/Firefox device audits and measured Lighthouse scores remain outside the automated Chromium checks.
 - Local data coverage and limits remain documented in `THIRD_PARTY.md` and the component documentation: 34 provincial and 3,321 commune-level units as of 2026-09-20, nine bundled banks, caller-supplied legacy crosswalks and a UTC+7 lunar table for 1976–2099.

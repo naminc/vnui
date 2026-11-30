@@ -84,6 +84,9 @@ test("installation guide names the scoped package and keeps the vnui command", a
   await expect(page.locator("main")).toContainText(
     "npx --no-install vnui init",
   );
+  await expect(page.locator("main")).toContainText(
+    "npx @naminc/vnui@latest init",
+  );
 });
 test("chooses a leap lunar month and emits its Gregorian civil date", async ({
   page,
@@ -104,13 +107,13 @@ test("chooses a leap lunar month and emits its Gregorian civil date", async ({
   await expect(page.getByLabel("Gregorian date")).toHaveValue("2023-03-22");
   await expect(page.locator("output")).toContainText("leap month");
 });
-test("copies the local installation command", async ({ page, context }) => {
+test("copies the public installation command", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   await page.locator(".command").getByRole("button", { name: "Copy" }).click();
   await expect(page.locator(".command")).toContainText("Copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "vnui add phone-input",
+    "npx @naminc/vnui@latest init",
   );
 });
 test("native validation rejects out-of-range amounts and malformed phone numbers", async ({
