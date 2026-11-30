@@ -8,7 +8,7 @@ export default function Page() {
       <p>Changes to the library, registry and documentation.</p>
       <hr />
       <small>30 November 2026</small>
-      <h2>0.1.0 · Initial local release</h2>
+      <h2>0.1.0 · Initial release</h2>
       <p>
         Eight editable React components, English and Vietnamese documentation,
         an offline component installer and interactive previews.
@@ -18,7 +18,7 @@ export default function Page() {
         supports Vietnamese civil dates from 1976 through 2099.
       </p>
       <Link className="btn" href="/docs/installation">
-        Local installation guide
+        Installation guide
       </Link>
     </div>
   );

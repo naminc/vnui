@@ -15,6 +15,8 @@ test("production metadata uses the deployed origin", async ({
   request,
 }) => {
   await page.goto("/");
+  await expect(page.locator(".release")).toContainText("v0.1.0");
+  await expect(page.locator(".release")).not.toContainText("v0.1.1");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://vnui.vercel.app/",
@@ -100,7 +102,7 @@ test("installation guide names the scoped package and keeps the vnui command", a
 }) => {
   await page.goto("/docs/installation/");
   await expect(page.locator("main")).toContainText("@naminc/vnui");
-  await expect(page.locator("main")).toContainText("naminc-vnui-0.1.0.tgz");
+  await expect(page.locator("main")).toContainText("naminc-vnui-0.1.1.tgz");
   await expect(page.locator("main")).toContainText(
     "npx --no-install vnui init",
   );

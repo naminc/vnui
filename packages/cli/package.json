@@ -1,6 +1,6 @@
 {
   "name": "@naminc/vnui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Install editable Vietnamese React components.",
   "license": "MIT",
   "repository": {
@@ -8,7 +8,7 @@
     "url": "git+https://github.com/naminc/vnui.git",
     "directory": "packages/cli"
   },
-  "homepage": "https://github.com/naminc/vnui#readme",
+  "homepage": "https://vnui.vercel.app/",
   "bugs": {
     "url": "https://github.com/naminc/vnui/issues"
   },

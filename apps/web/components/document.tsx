@@ -13,7 +13,7 @@ export const paths = [
 ];
 const pack = "pnpm install\npnpm registry\ncd packages/cli\nnpm pack";
 const install =
-  "npm install --save-dev /path/to/naminc-vnui-0.1.0.tgz\nnpx --no-install vnui init\nnpx --no-install vnui add phone-input";
+  "npm install --save-dev /path/to/naminc-vnui-0.1.1.tgz\nnpx --no-install vnui init\nnpx --no-install vnui add phone-input";
 const publicInstall =
   "npx @naminc/vnui@latest init\nnpx @naminc/vnui@latest list\nnpx @naminc/vnui@latest add phone-input";
 function title(key: string, vi: boolean) {
@@ -180,8 +180,8 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
             {heading("package")}
             <p>
               {tr(
-                "@naminc/vnui 0.1.0 is public on npm. Run these commands in your app. The CLI copies editable source into your project and installs the required dependencies.",
-                "@naminc/vnui 0.1.0 đã phát hành công khai trên npm. Chạy các lệnh sau trong ứng dụng. CLI sao chép mã nguồn để bạn chỉnh sửa và cài các phụ thuộc cần thiết.",
+                "@naminc/vnui is public on npm. Run these commands in your app. The CLI copies editable source into your project and installs the required dependencies.",
+                "@naminc/vnui đã phát hành công khai trên npm. Chạy các lệnh sau trong ứng dụng. CLI sao chép mã nguồn để bạn chỉnh sửa và cài các phụ thuộc cần thiết.",
               )}
             </p>
             <Code text={publicInstall} />

@@ -35,11 +35,19 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] After deployment, canonical and sitemap were live, but `/r/registry.json` and item JSON initially returned HTTP 404. Generated registry files are Git-ignored, so the web app's own dev and build scripts now generate them before Next.js runs. The web-only build and all 12 Playwright tests passed locally. After deployment, the live catalog and all eight item URLs returned HTTP 200.
 - [x] The official shadcn CLI installed Currency Input from the live HTTPS registry into a separate aliased TypeScript project; strict TypeScript checking passed.
 
+## Patch release preparation — 2026-12-01
+
+- [x] Downloaded `@naminc/vnui@0.1.0` and rebuilt the archive from commit `6826a43f28a8db2ba835ef83b86f70ae0e1432a0`. All 13 files matched after normalizing Windows line endings, including the embedded source contents of all eight registry items. Annotated tag `v0.1.0` points to that commit and is pushed to origin.
+- [x] Verified the live homepage, 27-entry sitemap and eight-item registry at `https://vnui.vercel.app/`.
+- [x] Prepared `@naminc/vnui@0.1.1` without publishing it. The 13-file dry run and tarball contain the executable `vnui`, MIT license, corrected README, package homepage and eight-item catalog with production homepage. An independent React/TypeScript consumer passed `list`, `init`, `add phone-input` and strict typecheck.
+- [x] Ran frozen install, registry generation, formatting, lint, strict typecheck, 52 unit tests, 32-page production build and 12 Playwright tests. The website still advertises the published `v0.1.0`; changelog marks `0.1.1` as Unreleased.
+- [x] Commit and push the verified patch preparation. Request approval before npm publication.
+
 ## Publication gates
 
 - The initial npm release is complete. Do not retry publication of `0.1.0`; future package changes require a new version and release approval. The rejected unscoped `vnui` name must not be retried.
-- The `0.1.0` tarball contains the package README as it stood at publication, so its npm page still describes the release as pending. The source README now reflects the public release; updating the npm page requires a future package version.
-- The site is deployed at `https://vnui.vercel.app/`. Canonical URLs, sitemap and registry homepage now default to that origin; `SITE_URL` can override it for another deployment. The public site must be rebuilt to pick up this change.
+- The `0.1.0` tarball contains the package README as it stood at publication, so its npm page still describes the release as pending and its bundled registry homepage is `http://localhost:3000`. Version `0.1.1` is prepared to correct these; it must not be described as published before npm confirms it.
+- The site is deployed at `https://vnui.vercel.app/`. Canonical URLs, sitemap, registry catalog and all eight registry items are live. `SITE_URL` can override the origin for another deployment.
 - Manual screen reader and Safari/Firefox device audits and measured Lighthouse scores remain outside the automated Chromium checks.
 - Local data coverage and limits remain documented in `THIRD_PARTY.md` and the component documentation: 34 provincial and 3,321 commune-level units as of 2026-09-20, nine bundled banks, caller-supplied legacy crosswalks and a UTC+7 lunar table for 1976–2099.
 
