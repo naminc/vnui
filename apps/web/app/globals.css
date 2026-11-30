@@ -804,18 +804,21 @@ footer {
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--panel);
-  position: relative;
+  display: flex;
+  min-width: 0;
 }
 .codeblock pre {
-  padding: 16px 42px 16px 15px;
+  min-width: 0;
+  flex: 1;
+  padding: 16px 15px;
   overflow: auto;
   font-size: 0.78rem;
   line-height: 1.7;
 }
 .codeblock .icon {
-  position: absolute;
-  right: 4px;
-  top: 4px;
+  flex: none;
+  align-self: flex-start;
+  margin: 4px;
 }
 .tok {
   color: var(--accent);

@@ -1,4 +1,61 @@
 import { test, expect } from "@playwright/test";
+const componentSlugs = [
+  "phone-input",
+  "currency-input",
+  "address-picker",
+  "bank-selector",
+  "vietqr",
+  "tax-code-input",
+  "lunar-date-picker",
+  "vietnamese-search",
+];
+
+test("all public routes load without browser errors or mobile overflow", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("response", (response) => {
+    if (
+      response.status() >= 400 &&
+      response.url().startsWith("http://127.0.0.1:4188/")
+    ) {
+      errors.push(`${response.status()} ${response.url()}`);
+    }
+  });
+  const routes = ["/", "/playground/", "/changelog/"];
+  for (const prefix of ["/docs", "/vi/docs"]) {
+    routes.push(
+      `${prefix}/`,
+      `${prefix}/installation/`,
+      `${prefix}/components/`,
+      `${prefix}/cli/`,
+    );
+    routes.push(
+      ...componentSlugs.map((slug) => `${prefix}/components/${slug}/`),
+    );
+  }
+  for (const route of routes) {
+    const response = await page.goto(route);
+    expect(response?.status(), route).toBe(200);
+    await expect(page.locator("main h1")).toBeVisible();
+  }
+  for (const width of [375, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of [
+      "/",
+      "/docs/components/lunar-date-picker/",
+      "/vi/docs/components/address-picker/",
+    ]) {
+      await page.goto(route);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth,
+      );
+      expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
+    }
+  }
+  expect(errors).toEqual([]);
+});
 test("search shortcut, docs tabs and language navigation", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Control+k");
@@ -156,4 +213,12 @@ test("mobile navigation, layout and persistent theme", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Currency Input",
   );
+  const codeBlock = page.locator(".codeblock").first();
+  const pre = await codeBlock.locator("pre").boundingBox();
+  const copy = await codeBlock
+    .getByRole("button", { name: "Copy" })
+    .boundingBox();
+  expect(pre).not.toBeNull();
+  expect(copy).not.toBeNull();
+  expect(pre!.x + pre!.width).toBeLessThanOrEqual(copy!.x);
 });
