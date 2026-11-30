@@ -1,8 +1,12 @@
 # Changelog
 
-## 0.1.1 · Unreleased
+## 0.1.1 · 2026-12-01
 
-Prepared a package patch: the npm README describes the published package, the bundled registry catalog uses the production website as its homepage, and the package homepage points to the website. Composite inputs now have one aligned outer border in the component showcase and installed source. No component API changes.
+Updated the npm README to describe the published package. The bundled registry catalog and package metadata now point to the production website. No component API changes.
+
+## Unreleased
+
+Fixed nested borders in the Currency Input, Phone Input and Bank Selector previews and current registry source. This change was committed after `@naminc/vnui@0.1.1` was published, so the npm `0.1.1` tarball does not contain it.
 
 ## 0.1.0 · 2026-11-30
 

@@ -19,7 +19,7 @@ export default function Home() {
           <div className="intro">
             <Link className="release" href="/changelog">
               <i />
-              v0.1.0 <em /> Initial release <span>›</span>
+              v0.1.1 <em /> Latest release <span>›</span>
             </Link>
             <h1>
               Built for Vietnam.

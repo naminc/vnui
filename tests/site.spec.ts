@@ -15,8 +15,7 @@ test("production metadata uses the deployed origin", async ({
   request,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".release")).toContainText("v0.1.0");
-  await expect(page.locator(".release")).not.toContainText("v0.1.1");
+  await expect(page.locator(".release")).toContainText("v0.1.1");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://vnui.vercel.app/",
@@ -30,6 +29,21 @@ test("production metadata uses the deployed origin", async ({
   expect(await robots.text()).toContain("https://vnui.vercel.app/sitemap.xml");
   const registry = await request.get("/r/registry.json");
   expect((await registry.json()).homepage).toBe("https://vnui.vercel.app");
+});
+
+test("changelog separates the npm release from later site changes", async ({
+  page,
+}) => {
+  await page.goto("/changelog/");
+  await expect(
+    page.getByRole("heading", { name: "0.1.1 · Package update" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Since 0.1.1 · Unreleased" }),
+  ).toBeVisible();
+  await expect(page.locator("main")).toContainText(
+    "not included in the published npm 0.1.1 tarball",
+  );
 });
 
 test("all public routes load without browser errors or mobile overflow", async ({

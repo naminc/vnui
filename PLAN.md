@@ -40,13 +40,13 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] Downloaded `@naminc/vnui@0.1.0` and rebuilt the archive from commit `6826a43f28a8db2ba835ef83b86f70ae0e1432a0`. All 13 files matched after normalizing Windows line endings, including the embedded source contents of all eight registry items. Annotated tag `v0.1.0` points to that commit and is pushed to origin.
 - [x] Verified the live homepage, 27-entry sitemap and eight-item registry at `https://vnui.vercel.app/`.
 - [x] Prepared `@naminc/vnui@0.1.1` without publishing it. The 13-file dry run and tarball contain the executable `vnui`, MIT license, corrected README, package homepage and eight-item catalog with production homepage. An independent React/TypeScript consumer passed `list`, `init`, `add phone-input` and strict typecheck.
-- [x] Ran frozen install, registry generation, formatting, lint, strict typecheck, 52 unit tests, 32-page production build and 12 Playwright tests. The website still advertises the published `v0.1.0`; changelog marks `0.1.1` as Unreleased.
+- [x] Ran frozen install, registry generation, formatting, lint, strict typecheck, 52 unit tests, 32-page production build and 12 Playwright tests. At this preparation stage, the website still advertised `v0.1.0` and the changelog marked `0.1.1` as Unreleased.
 - [x] Commit and push the verified patch preparation. Request approval before npm publication.
 
 ## Publication gates
 
 - The initial npm release is complete. Do not retry publication of `0.1.0`; future package changes require a new version and release approval. The rejected unscoped `vnui` name must not be retried.
-- The `0.1.0` tarball contains the package README as it stood at publication, so its npm page still describes the release as pending and its bundled registry homepage is `http://localhost:3000`. Version `0.1.1` is prepared to correct these; it must not be described as published before npm confirms it.
+- The `0.1.0` tarball contains the package README as it stood at publication, so its npm page still describes the release as pending and its bundled registry homepage is `http://localhost:3000`. The published `0.1.1` package corrects this metadata.
 - The site is deployed at `https://vnui.vercel.app/`. Canonical URLs, sitemap, registry catalog and all eight registry items are live. `SITE_URL` can override the origin for another deployment.
 - Manual screen reader and Safari/Firefox device audits and measured Lighthouse scores remain outside the automated Chromium checks.
 - Local data coverage and limits remain documented in `THIRD_PARTY.md` and the component documentation: 34 provincial and 3,321 commune-level units as of 2026-09-20, nine bundled banks, caller-supplied legacy crosswalks and a UTC+7 lunar table for 1976–2099.
@@ -63,4 +63,10 @@ This file records completed milestones and the remaining release gates. Work in 
 ## Component showcase alignment — 2026-12-01
 
 - [x] Reproduced the nested inner border in the Bank Selector preview. The generic input selector overrode the composite entry rule, also affecting Phone Input and Currency Input. Scoped the inner-input rule so the outer entry owns the border and height; reviewed the rendered light theme and added a browser regression check for all three inputs.
-- [x] Formatting, lint, typecheck, 52 unit tests, 32-page production build and 13 Playwright tests passed. A 13-file `@naminc/vnui@0.1.1` pack dry run includes the updated component source. The site can receive this fix through the Git deployment; the npm-distributed source will receive it with the prepared `0.1.1` release after separate approval.
+- [x] Formatting, lint, typecheck, 52 unit tests, 32-page production build and 13 Playwright tests passed. A local 13-file `@naminc/vnui@0.1.1` pack dry run included the updated component source, but the actual npm `0.1.1` tarball was published earlier and contains the old selector. The live website and registry source have the fix; a future npm version is needed to distribute it through the package.
+
+## Published release reconciliation — 2026-12-01
+
+- [x] `npm view` confirmed `@naminc/vnui@0.1.1` with the `latest` dist-tag. Downloaded the published tarball and verified that its Bank Selector source predates the composite-input CSS fix.
+- [x] Updated the website changelog and homepage release label to show the published `0.1.1`; the changelog identifies the later visual fix as Unreleased for npm.
+- [x] Formatting, lint, strict typecheck, 52 unit tests, 32-page production build and 14 Playwright tests passed after the release-label update.
