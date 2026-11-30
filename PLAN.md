@@ -31,12 +31,13 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] Scoped-package dry run contained 13 files. The new tarball installed into an independent project and ran `vnui list`. Formatting, lint, typecheck, 52 unit tests, a 32-page production build and 11 browser tests passed after the scoped-name update.
 - [x] The maintainer published `@naminc/vnui@0.1.0`. After npm's processing delay, `npm view` returned version `0.1.0` with `latest` tag and `npm access get status` returned `public`. `npx --yes @naminc/vnui@latest list` listed all eight components from the public registry.
 - [x] Public npm `init` and `add phone-input` succeeded in a new React/TypeScript project and strict TypeScript passed. Repository and site instructions now lead with the public package. Formatting, lint, 52 unit tests, strict typecheck, 32-page build and 11 Playwright tests passed after documentation changes.
+- [x] Production site origin set to `https://vnui.vercel.app` after the owner deployed it. Before this fix, the live homepage returned HTTP 200 but `sitemap.xml` was empty. The rebuilt export now includes absolute canonical, sitemap, robots and registry homepage URLs. Formatting, lint, typecheck, 52 unit tests, 32-page build and 12 Playwright tests passed locally.
 
 ## Publication gates
 
 - The initial npm release is complete. Do not retry publication of `0.1.0`; future package changes require a new version and release approval. The rejected unscoped `vnui` name must not be retried.
 - The `0.1.0` tarball contains the package README as it stood at publication, so its npm page still describes the release as pending. The source README now reflects the public release; updating the npm page requires a future package version.
-- Set the actual production `SITE_URL` before producing public web artifacts. The site has not been deployed.
+- The site is deployed at `https://vnui.vercel.app/`. Canonical URLs, sitemap and registry homepage now default to that origin; `SITE_URL` can override it for another deployment. The public site must be rebuilt to pick up this change.
 - Manual screen reader and Safari/Firefox device audits and measured Lighthouse scores remain outside the automated Chromium checks.
 - Local data coverage and limits remain documented in `THIRD_PARTY.md` and the component documentation: 34 provincial and 3,321 commune-level units as of 2026-09-20, nine bundled banks, caller-supplied legacy crosswalks and a UTC+7 lunar table for 1976–2099.
 

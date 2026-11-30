@@ -17,7 +17,7 @@ pnpm registry
 pnpm dev
 ```
 
-Open http://localhost:3000. English documentation starts at /docs and Vietnamese at /vi/docs. The production build exports static assets to apps/web/out. Set SITE_URL to the real deployment origin before building for canonical links and sitemap entries.
+Open http://localhost:3000. English documentation starts at /docs and Vietnamese at /vi/docs. The production build exports static assets to apps/web/out. Canonical links, sitemap and registry homepage default to https://vnui.vercel.app; set SITE_URL to override the origin for another deployment.
 
 ## Install components in another app
 

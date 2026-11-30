@@ -10,6 +10,26 @@ const componentSlugs = [
   "vietnamese-search",
 ];
 
+test("production metadata uses the deployed origin", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://vnui.vercel.app/",
+  );
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBe(true);
+  expect(await sitemap.text()).toContain(
+    "https://vnui.vercel.app/docs/components/lunar-date-picker/",
+  );
+  const robots = await request.get("/robots.txt");
+  expect(await robots.text()).toContain("https://vnui.vercel.app/sitemap.xml");
+  const registry = await request.get("/r/registry.json");
+  expect((await registry.json()).homepage).toBe("https://vnui.vercel.app");
+});
+
 test("all public routes load without browser errors or mobile overflow", async ({
   page,
 }) => {

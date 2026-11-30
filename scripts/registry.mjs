@@ -99,7 +99,7 @@ const items = names.map((name) => {
 write("registry", {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "vnui",
-  homepage: process.env.SITE_URL || "http://localhost:3000",
+  homepage: process.env.SITE_URL || "https://vnui.vercel.app",
   items,
 });
 console.log("Built " + items.length + " registry items.");
