@@ -75,6 +75,16 @@ test("search shortcut, docs tabs and language navigation", async ({ page }) => {
     "Số điện thoại",
   );
 });
+test("installation guide names the scoped package and keeps the vnui command", async ({
+  page,
+}) => {
+  await page.goto("/docs/installation/");
+  await expect(page.locator("main")).toContainText("@naminc/vnui");
+  await expect(page.locator("main")).toContainText("naminc-vnui-0.1.0.tgz");
+  await expect(page.locator("main")).toContainText(
+    "npx --no-install vnui init",
+  );
+});
 test("chooses a leap lunar month and emits its Gregorian civil date", async ({
   page,
 }) => {

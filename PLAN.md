@@ -27,10 +27,12 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] Rechecked formatting, lint, typecheck, 52 unit tests and the 32-page production build after the CSS edit. The final Playwright run includes a copy-control overlap regression assertion.
 - [x] Reviewed packed contents, generated files and sensitive patterns. The 13-file archive contains no build output or secrets. The final Git diff is checked before handoff.
 - [x] A later `npm publish --dry-run` exposed npm 11's bin-path normalization warning. The CLI bin path now uses npm's normalized `bin.mjs` form. A second dry run had no metadata correction warning, and a newly packed tarball installed and ran `npx --no-install vnui list` successfully.
+- [x] A real publish attempt for unscoped `vnui` returned npm E403: its name is too similar to the existing `vn-ui` package. The release package was renamed to `@naminc/vnui`, preserving the `vnui` executable. Public installation instructions now use the scoped name.
+- [x] Scoped-package dry run contained 13 files. The new tarball installed into an independent project and ran `vnui list`. Formatting, lint, typecheck, 52 unit tests, a 32-page production build and 11 browser tests passed after the scoped-name update.
 
 ## Publication gates
 
-- `npm view vnui version --json` returned E404 at audit time. This is a point-in-time check, not a reservation of the name. `npm whoami` returned ENEEDAUTH. The maintainer must sign in, recheck package ownership and name availability, configure npm 2FA or token as required, and explicitly approve publication.
+- `npm whoami` now returns `naminc`. `npm view @naminc/vnui version --json` returned E404 at the time of the scoped-name check. That check does not reserve the name. The maintainer must complete npm's browser authorization or 2FA challenge and explicitly approve the scoped publication. The rejected unscoped name must not be retried.
 - Set the actual production `SITE_URL` before producing public web artifacts. The site has not been deployed.
 - Manual screen reader and Safari/Firefox device audits and measured Lighthouse scores remain outside the automated Chromium checks.
 - Local data coverage and limits remain documented in `THIRD_PARTY.md` and the component documentation: 34 provincial and 3,321 commune-level units as of 2026-09-20, nine bundled banks, caller-supplied legacy crosswalks and a UTC+7 lunar table for 1976–2099.

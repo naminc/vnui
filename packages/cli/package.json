@@ -1,5 +1,5 @@
 {
-  "name": "vnui",
+  "name": "@naminc/vnui",
   "version": "0.1.0",
   "description": "Install editable Vietnamese React components.",
   "license": "MIT",

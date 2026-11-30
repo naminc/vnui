@@ -32,7 +32,7 @@ pnpm cli list
 
 Alternatively, run `npm pack` in packages/cli after building the registry. Install the resulting archive as a dev dependency in the consumer, then run `npx --no-install vnui init` and `npx --no-install vnui add phone-input`. The consumer needs React 19, TypeScript, ES2020 or later and support for CSS imports. Inspect vnui.json for the resolved installation path. Existing shadcn component aliases are read from components.json and resolved using tsconfig.json. An existing edited file requires confirmation. The explicit automation flag is --overwrite.
 
-After `vnui` is actually published to npm and verified with `npm view vnui version`, consumers can use `npx vnui@latest init`, `npx vnui@latest list` and `npx vnui@latest add phone-input`. These public commands are release instructions, not a claim that the current package is available on npm.
+The unscoped `vnui` name was rejected by npm because it is too similar to an existing package. The release package is `@naminc/vnui`; its CLI command remains `vnui`. After publication is verified with `npm view @naminc/vnui version`, consumers can use `npx @naminc/vnui@latest init`, `npx @naminc/vnui@latest list` and `npx @naminc/vnui@latest add phone-input`. These are release instructions, not a claim that the package is already available on npm.
 
 The npm package is built from `packages/cli`. Check `npm pack --dry-run` there, then authenticate with npm and publish only with release approval. Publishing a version is permanent in npm's version namespace. Update this page and the website installation guide after a successful public smoke test.
 

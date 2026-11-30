@@ -13,9 +13,9 @@ export const paths = [
 ];
 const pack = "pnpm install\npnpm registry\ncd packages/cli\nnpm pack";
 const install =
-  "npm install --save-dev /path/to/vnui-0.1.0.tgz\nnpx --no-install vnui init\nnpx --no-install vnui add phone-input";
+  "npm install --save-dev /path/to/naminc-vnui-0.1.0.tgz\nnpx --no-install vnui init\nnpx --no-install vnui add phone-input";
 const publicInstall =
-  "npx vnui@latest init\nnpx vnui@latest list\nnpx vnui@latest add phone-input";
+  "npx @naminc/vnui@latest init\nnpx @naminc/vnui@latest list\nnpx @naminc/vnui@latest add phone-input";
 function title(key: string, vi: boolean) {
   return (
     entry(key.split("/")[1])?.[vi ? 2 : 1] ??
@@ -189,15 +189,15 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
             <Code text={install} />
             <p>
               {tr(
-                "A public vnui npm release is pending. Use the local archive for this version.",
+                "The @naminc/vnui npm release is pending. Use the local archive for this version.",
                 "Phiên bản này dùng gói cục bộ trong khi chờ phát hành trên npm.",
               )}
             </p>
             <h2>{tr("After the npm release", "Sau khi phát hành trên npm")}</h2>
             <p>
               {tr(
-                "Once the published package is verified with npm view vnui version, use these commands in your React TypeScript app.",
-                "Sau khi xác minh gói đã phát hành bằng npm view vnui version, hãy chạy các lệnh sau trong ứng dụng React TypeScript.",
+                "Once the published package is verified with npm view @naminc/vnui version, use these commands in your React TypeScript app. The CLI command remains vnui.",
+                "Sau khi xác minh gói đã phát hành bằng npm view @naminc/vnui version, hãy chạy các lệnh sau trong ứng dụng React TypeScript. Lệnh CLI vẫn là vnui.",
               )}
             </p>
             <Code text={publicInstall} />
