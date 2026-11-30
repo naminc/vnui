@@ -20,7 +20,7 @@
     "node": ">=22.14"
   },
   "bin": {
-    "vnui": "./bin.mjs"
+    "vnui": "bin.mjs"
   },
   "scripts": {
     "prepack": "node ../../scripts/registry.mjs"

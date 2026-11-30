@@ -26,6 +26,7 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] The official shadcn CLI installed Phone Input from the local HTTP registry into a custom aliased project, and strict TypeScript checking passed. A Vite consumer also built and rendered a tarball-installed Phone Input in Chromium without runtime errors.
 - [x] Rechecked formatting, lint, typecheck, 52 unit tests and the 32-page production build after the CSS edit. The final Playwright run includes a copy-control overlap regression assertion.
 - [x] Reviewed packed contents, generated files and sensitive patterns. The 13-file archive contains no build output or secrets. The final Git diff is checked before handoff.
+- [x] A later `npm publish --dry-run` exposed npm 11's bin-path normalization warning. The CLI bin path now uses npm's normalized `bin.mjs` form. A second dry run had no metadata correction warning, and a newly packed tarball installed and ran `npx --no-install vnui list` successfully.
 
 ## Publication gates
 
