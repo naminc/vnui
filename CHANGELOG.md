@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 · Unreleased
+
+The CLI now resolves component aliases with TypeScript 7, whose package no longer exposes the JavaScript tsconfig parser used by earlier versions. Added a regression test for an inherited alias and expanded browser checks to Chromium, Firefox and WebKit. No component API changes. This version has not been published to npm.
+
 ## 0.1.2 · 2026-12-01
 
 Fixed nested borders in the Currency Input, Phone Input and Bank Selector source installed by the CLI. The npm package now includes the same corrected styles as the website and HTTP registry. No component API changes.

@@ -32,6 +32,34 @@ function inside(root, target) {
   }
   return target;
 }
+function nativeCompilerConfig(file, seen = new Set()) {
+  if (seen.has(file)) throw Error("Circular tsconfig extends: " + file);
+  seen.add(file);
+  const config = json(file);
+  let inherited = {};
+  for (const entry of [config.extends].flat().filter(Boolean)) {
+    let parent;
+    if (entry.startsWith(".")) {
+      parent = path.resolve(path.dirname(file), entry);
+      if (!path.extname(parent)) parent += ".json";
+    } else {
+      parent = createRequire(file).resolve(entry);
+    }
+    inherited = { ...inherited, ...nativeCompilerConfig(parent, seen) };
+  }
+  seen.delete(file);
+  const options = config.compilerOptions ?? {};
+  const base = options.baseUrl
+    ? path.resolve(path.dirname(file), options.baseUrl)
+    : inherited.base;
+  return {
+    base,
+    paths: options.paths ?? inherited.paths,
+    pathsBase: options.paths
+      ? (base ?? path.dirname(file))
+      : inherited.pathsBase,
+  };
+}
 function outputDir(root) {
   const tsFile = path.join(root, "tsconfig.json");
   const shadcn = path.join(root, "components.json");
@@ -49,7 +77,7 @@ function outputDir(root) {
   }
   let paths = json(tsFile).compilerOptions?.paths ?? {},
     base = root;
-  if (ts) {
+  if (ts && typeof ts.getParsedCommandLineOfConfigFile === "function") {
     const result = ts.getParsedCommandLineOfConfigFile(
       tsFile,
       {},
@@ -62,6 +90,10 @@ function outputDir(root) {
     );
     paths = result?.options.paths ?? {};
     base = result?.options.baseUrl ?? result?.options.pathsBasePath ?? root;
+  } else if (ts) {
+    const config = nativeCompilerConfig(tsFile);
+    paths = config.paths ?? {};
+    base = config.pathsBase ?? config.base ?? root;
   }
   const target =
     alias ??

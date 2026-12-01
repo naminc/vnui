@@ -48,7 +48,7 @@ This file records completed milestones and the remaining release gates. Work in 
 - The initial npm release is complete. Do not retry publication of `0.1.0`; future package changes require a new version and release approval. The rejected unscoped `vnui` name must not be retried.
 - The `0.1.0` tarball contains the package README as it stood at publication, so its npm page still describes the release as pending and its bundled registry homepage is `http://localhost:3000`. The published `0.1.1` package corrects this metadata.
 - The site is deployed at `https://vnui.vercel.app/`. Canonical URLs, sitemap, registry catalog and all eight registry items are live. `SITE_URL` can override the origin for another deployment.
-- Manual screen reader and Safari/Firefox device audits and measured Lighthouse scores remain outside the automated Chromium checks.
+- Manual screen reader and real-device Safari/Firefox audits, plus measured Lighthouse scores, remain outside the automated Chromium, Firefox and WebKit checks.
 - Local data coverage and limits remain documented in `THIRD_PARTY.md` and the component documentation: 34 provincial and 3,321 commune-level units as of 2026-09-20, nine bundled banks, caller-supplied legacy crosswalks and a UTC+7 lunar table for 1976–2099.
 
 ## Validation commands
@@ -98,3 +98,14 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] Formatting, lint, typecheck, 32-page production build and 14 Playwright tests passed. Reviewed desktop light/dark and 375px mobile screenshots; no horizontal overflow.
 - [x] Reduced the segmented control to its content width after mobile review. At a 375px viewport it measures 134px wide and 34px high; light/dark screenshots and all 14 browser tests passed without horizontal overflow.
 - [x] Moved the switch from the collapsible sidebar to the global header on documentation routes only, using compact EN/VI labels while preserving the current document path. On narrow documentation headers, GitHub remains in the mobile menu and footer. Reviewed 320, 375, 621 and 768px headers; fixed a 621px overflow by hiding the header GitHub link below 701px. Formatting, lint, typecheck, 32-page build and 14 Playwright tests passed.
+
+## Consumer and cross-browser audit — 2026-12-02
+
+- [x] Started from a clean `main` checkout tracking `origin/main`; npm `latest` resolved to `@naminc/vnui@0.1.2`. Installed that public version into a fresh React 19 / TypeScript 7.0.2 consumer. `vnui list` worked, but `vnui init` failed because TypeScript 7 no longer exports `getParsedCommandLineOfConfigFile` from its JavaScript entry point.
+- [x] Added a CLI fallback that resolves aliases and inherited tsconfig paths when the TypeScript parser API is unavailable. Added a TypeScript 7 regression fixture. Prepared the fix as `0.1.3` without publishing; the website still labels `0.1.2` as the latest published version.
+- [x] A Vite 8 consumer with all eight installed components passed strict TypeScript and production build. A React Hook Form `Controller` integration submitted the expected phone value, `bigint` amount and bank BIN in Chromium; VietQR rendered locally with no page error. Next.js 16.4.6 App Router also built a static consumer page containing the same component form.
+- [x] `npm pack --dry-run` for `0.1.3` contained the expected 13 files. Installed the packed tarball into a second independent React/TypeScript 7 project with a shadcn alias inherited from `tsconfig.base.json`; `list`, `init`, all eight `add` items and strict TypeScript passed. The CLI installed QR dependencies automatically.
+- [x] Expanded Playwright and CI to Chromium, Firefox and WebKit. Made the route sweep isolate each page to avoid test-created WebKit prefetch cancellation errors, and waited for React hydration before testing controls in the static export. Added a keyboard test for search focus, Escape and documentation tabs. All 45 browser tests passed across the three engines. Full-page 375px screenshots had no horizontal overflow in any engine; the WebKit mobile homepage was visually reviewed.
+- [x] Frozen install, formatting, lint, typecheck, 53 unit tests and the 32-page static production build passed. `git diff --check` passed. No generated registry payload, archive or Next output was added to Git.
+- [x] Rechecked the deployed homepage, sitemap, registry catalog and lunar picker page; each returned HTTP 200. npm still reports `0.1.2` as the latest public package.
+- [ ] Manual screen reader and physical-device browser checks, plus Lighthouse measurements, remain to be done. Publishing `0.1.3` requires a separate approval and npm authentication.

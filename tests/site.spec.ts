@@ -1,4 +1,15 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
+const visit = (page: Page, route: string) =>
+  page.goto(route, { waitUntil: "networkidle" });
+// The static HTML is visible before React attaches handlers, especially in WebKit.
+const hydrated = (locator: Locator) =>
+  expect
+    .poll(() =>
+      locator.evaluate((element) =>
+        Object.keys(element).some((key) => key.startsWith("__reactProps$")),
+      ),
+    )
+    .toBe(true);
 const componentSlugs = [
   "phone-input",
   "currency-input",
@@ -14,7 +25,7 @@ test("production metadata uses the deployed origin", async ({
   page,
   request,
 }) => {
-  await page.goto("/");
+  await visit(page, "/");
   await expect(page.locator(".release")).toContainText("v0.1.2");
   await expect(
     page.getByRole("group", { name: "Documentation language" }),
@@ -43,7 +54,7 @@ test("production metadata uses the deployed origin", async ({
 test("changelog shows the published patch and its input fix", async ({
   page,
 }) => {
-  await page.goto("/changelog/");
+  await visit(page, "/changelog/");
   await expect(
     page.getByRole("heading", { name: "0.1.2 · Input alignment" }),
   ).toBeVisible();
@@ -56,18 +67,33 @@ test("changelog shows the published patch and its input fix", async ({
 });
 
 test("all public routes load without browser errors or mobile overflow", async ({
-  page,
+  context,
 }) => {
+  test.setTimeout(120_000);
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  page.on("response", (response) => {
-    if (
-      response.status() >= 400 &&
-      response.url().startsWith("http://127.0.0.1:4188/")
-    ) {
-      errors.push(`${response.status()} ${response.url()}`);
+  async function check(route: string, width?: number) {
+    const page = await context.newPage();
+    if (width) await page.setViewportSize({ width, height: 900 });
+    page.on("pageerror", (error) => errors.push(`${route}: ${error.message}`));
+    page.on("response", (response) => {
+      if (
+        response.status() >= 400 &&
+        response.url().startsWith("http://127.0.0.1:4188/")
+      ) {
+        errors.push(`${route}: ${response.status()} ${response.url()}`);
+      }
+    });
+    const response = await visit(page, route);
+    expect(response?.status(), route).toBe(200);
+    await expect(page.locator("main h1")).toBeVisible();
+    if (width) {
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth,
+      );
+      expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
     }
-  });
+    await page.close();
+  }
   const routes = ["/", "/playground/", "/changelog/"];
   for (const prefix of ["/docs", "/vi/docs"]) {
     routes.push(
@@ -81,28 +107,21 @@ test("all public routes load without browser errors or mobile overflow", async (
     );
   }
   for (const route of routes) {
-    const response = await page.goto(route);
-    expect(response?.status(), route).toBe(200);
-    await expect(page.locator("main h1")).toBeVisible();
+    await check(route);
   }
   for (const width of [320, 375, 621, 768, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
     for (const route of [
       "/",
       "/docs/components/lunar-date-picker/",
       "/vi/docs/components/address-picker/",
     ]) {
-      await page.goto(route);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - innerWidth,
-      );
-      expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
+      await check(route, width);
     }
   }
   expect(errors).toEqual([]);
 });
 test("search shortcut, docs tabs and language navigation", async ({ page }) => {
-  await page.goto("/");
+  await visit(page, "/");
   await page.keyboard.press("Control+k");
   const box = page.getByRole("dialog");
   await expect(box).toBeVisible();
@@ -132,10 +151,25 @@ test("search shortcut, docs tabs and language navigation", async ({ page }) => {
       .getByRole("link", { name: "Tiếng Việt" }),
   ).toHaveAttribute("aria-current", "page");
 });
+test("search and documentation tabs work by keyboard", async ({ page }) => {
+  await visit(page, "/");
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("textbox")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await visit(page, "/docs/components/phone-input/");
+  const preview = page.getByRole("tab", { name: "Preview", exact: true });
+  await preview.focus();
+  await preview.press("ArrowRight");
+  await expect(
+    page.getByRole("tab", { name: "Code", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+});
 test("installation guide names the scoped package and keeps the vnui command", async ({
   page,
 }) => {
-  await page.goto("/docs/installation/");
+  await visit(page, "/docs/installation/");
   await expect(page.locator("main")).toContainText("@naminc/vnui");
   await expect(page.locator("main")).toContainText("naminc-vnui-0.1.2.tgz");
   await expect(page.locator("main")).toContainText(
@@ -148,7 +182,8 @@ test("installation guide names the scoped package and keeps the vnui command", a
 test("chooses a leap lunar month and emits its Gregorian civil date", async ({
   page,
 }) => {
-  await page.goto("/docs/components/lunar-date-picker/");
+  await visit(page, "/docs/components/lunar-date-picker/");
+  await hydrated(page.getByRole("button", { name: "Enter lunar date" }));
   await page.getByRole("button", { name: "Enter lunar date" }).click();
   const leapMonth = page.getByLabel("Leap month");
   const leapBox = await leapMonth.boundingBox();
@@ -164,20 +199,43 @@ test("chooses a leap lunar month and emits its Gregorian civil date", async ({
   await expect(page.getByLabel("Gregorian date")).toHaveValue("2023-03-22");
   await expect(page.locator("output")).toContainText("leap month");
 });
-test("copies the public installation command", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
+test("copies the public installation command", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  if (browserName === "chromium") {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  } else {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          writeText: async (value: string) => {
+            (window as Window & { copiedText?: string }).copiedText = value;
+          },
+        },
+      });
+    });
+  }
+  await visit(page, "/");
   await page.locator(".command").getByRole("button", { name: "Copy" }).click();
   await expect(page.locator(".command")).toContainText("Copied");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "npx @naminc/vnui@latest init",
-  );
+  expect(
+    await page.evaluate(
+      (native) =>
+        native
+          ? navigator.clipboard.readText()
+          : (window as Window & { copiedText?: string }).copiedText,
+      browserName === "chromium",
+    ),
+  ).toBe("npx @naminc/vnui@latest init");
 });
 test("native validation rejects out-of-range amounts and malformed phone numbers", async ({
   page,
 }) => {
-  await page.goto("/");
+  await visit(page, "/");
   const amount = page.getByRole("textbox", { name: "Amount", exact: true });
+  await hydrated(amount);
   await amount.fill("-1");
   await expect(amount).toHaveAttribute("aria-invalid", "true");
   expect(
@@ -195,8 +253,9 @@ test("native validation rejects out-of-range amounts and malformed phone numbers
 test("bank selection works from the keyboard and updates BIN", async ({
   page,
 }) => {
-  await page.goto("/");
+  await visit(page, "/");
   const bank = page.getByRole("combobox", { name: "Select bank" });
+  await hydrated(bank);
   await bank.fill("dau tu");
   await bank.press("Enter");
   await expect(bank).toHaveValue("BIDV");
@@ -205,7 +264,7 @@ test("bank selection works from the keyboard and updates BIN", async ({
   );
 });
 test("composite inputs use one aligned outer border", async ({ page }) => {
-  await page.goto("/");
+  await visit(page, "/");
   for (const component of ["currency-input", "phone-input", "bank-selector"]) {
     const entry = page.locator(`.${component} .vn-entry`).first();
     const input = entry.locator("input:not([type='hidden'])");
@@ -224,11 +283,12 @@ test("composite inputs use one aligned outer border", async ({ page }) => {
 test("address cascade clears ward and restricts available results", async ({
   page,
 }) => {
-  await page.goto("/docs/components/address-picker/");
+  await visit(page, "/docs/components/address-picker/");
   const province = page.getByRole("combobox", {
       name: "Province or municipality",
     }),
     ward = page.getByRole("combobox", { name: "Ward or commune" });
+  await hydrated(province);
   await expect(ward).toHaveValue(/Ba Đình/);
   await province.fill("da nang");
   await province.press("Enter");
@@ -238,8 +298,9 @@ test("address cascade clears ward and restricts available results", async ({
   await expect(ward).toHaveValue(/Hải Châu/);
 });
 test("currency maintains precision and insertion point", async ({ page }) => {
-  await page.goto("/");
+  await visit(page, "/");
   const field = page.getByRole("textbox", { name: "Amount", exact: true });
+  await hydrated(field);
   await field.fill("12345678901234567890");
   await expect(field).toHaveValue("12.345.678.901.234.567.890");
   await field.evaluate((e: HTMLInputElement) => e.setSelectionRange(4, 4));
@@ -258,7 +319,7 @@ test("local QR updates and SVG and PNG downloads", async ({ page }) => {
     )
       external.push(r.url());
   });
-  await page.goto("/docs/components/vietqr/");
+  await visit(page, "/docs/components/vietqr/");
   const img = page.getByRole("img", {
     name: "Bank transfer payment instructions",
   });
@@ -279,7 +340,7 @@ test("local QR updates and SVG and PNG downloads", async ({ page }) => {
 });
 test("mobile navigation, layout and persistent theme", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/");
+  await visit(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),

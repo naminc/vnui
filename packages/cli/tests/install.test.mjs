@@ -27,7 +27,7 @@ afterEach(() => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
-function project() {
+function project(nativeTypeScript = false) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vnui-test-"));
   created.push(dir);
   fs.writeFileSync(
@@ -44,13 +44,43 @@ function project() {
   );
   fs.mkdirSync(path.join(dir, "node_modules"));
   const require = createRequire(import.meta.url);
-  fs.symlinkSync(
-    path.dirname(require.resolve("typescript/package.json")),
-    path.join(dir, "node_modules/typescript"),
-    "junction",
-  );
+  if (nativeTypeScript) {
+    const native = path.join(dir, "node_modules/typescript");
+    fs.mkdirSync(native);
+    fs.writeFileSync(
+      path.join(native, "package.json"),
+      '{"name":"typescript","version":"7.0.0","main":"index.cjs"}',
+    );
+    fs.writeFileSync(
+      path.join(native, "index.cjs"),
+      "exports.version = '7.0.0';",
+    );
+  } else {
+    fs.symlinkSync(
+      path.dirname(require.resolve("typescript/package.json")),
+      path.join(dir, "node_modules/typescript"),
+      "junction",
+    );
+  }
   return dir;
 }
+it("resolves aliases with the native TypeScript 7 package", () => {
+  const dir = project(true);
+  fs.writeFileSync(
+    path.join(dir, "tsconfig.base.json"),
+    '{"compilerOptions":{"paths":{"~/*":["./client/*"]}}}',
+  );
+  fs.writeFileSync(
+    path.join(dir, "tsconfig.json"),
+    '{"extends":"./tsconfig.base.json"}',
+  );
+  expect(invoke(dir, "init").status).toBe(0);
+  expect(
+    JSON.parse(fs.readFileSync(path.join(dir, "vnui.json"), "utf8")),
+  ).toEqual({
+    directory: "client/widgets/vnui",
+  });
+});
 it("installs transitive sources under a shadcn alias, preserves edits and explicitly overwrites", () => {
   const dir = project();
   expect(invoke(dir, "init").status).toBe(0);
