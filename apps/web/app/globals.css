@@ -205,6 +205,32 @@ nav a:hover,
   margin-left: auto;
   gap: 14px;
 }
+.header-langs {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 26px);
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--inset);
+}
+.header-langs a {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.header-langs a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.header-langs a:not([aria-current="page"]):hover {
+  background: var(--panel);
+  color: var(--ink);
+}
 .github-link {
   display: inline-flex;
   align-items: center;
@@ -731,37 +757,6 @@ footer {
   margin: 12px 0;
   cursor: pointer;
 }
-.side .langs {
-  display: inline-grid;
-  grid-template-columns: max-content max-content;
-  gap: 2px;
-  padding: 2px;
-  margin: 4px 0 17px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--inset);
-}
-.side .langs a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 28px;
-  width: auto;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 0.73rem;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.side .langs a[aria-current="page"] {
-  background: var(--ink);
-  color: var(--bg);
-  font-weight: 600;
-}
-.side .langs a:not([aria-current="page"]):hover {
-  color: var(--ink);
-  background: var(--panel);
-}
 .side-inner {
   position: sticky;
   top: 20px;
@@ -959,6 +954,11 @@ footer {
     margin-right: auto;
   }
 }
+@media (max-width: 700px) {
+  .github-docs {
+    display: none;
+  }
+}
 @media (max-width: 620px) {
   .nav {
     height: 56px;
@@ -978,6 +978,9 @@ footer {
   .mobile-nav,
   .mobile-links {
     display: flex;
+  }
+  .nav {
+    gap: 8px;
   }
   .mobile-links {
     padding: 12px 20px;

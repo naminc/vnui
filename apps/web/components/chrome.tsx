@@ -75,6 +75,7 @@ export function Header() {
   const path = usePathname();
   const vi = path.startsWith("/vi/");
   const docs = vi ? "/vi/docs" : "/docs";
+  const docsPage = path === docs || path.startsWith(docs + "/");
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -111,7 +112,7 @@ export function Header() {
         </nav>
         <div className="nav-tools">
           <a
-            className="github-link"
+            className={"github-link" + (docsPage ? " github-docs" : "")}
             href="https://github.com/naminc/vnui"
             target="_blank"
             rel="noopener noreferrer"
@@ -176,6 +177,30 @@ export function Header() {
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
+          {docsPage && (
+            <div
+              className="header-langs"
+              role="group"
+              aria-label={vi ? "Ngôn ngữ tài liệu" : "Documentation language"}
+            >
+              <Link
+                lang="en"
+                aria-label="English"
+                aria-current={!vi ? "page" : undefined}
+                href={vi ? path.slice(3) : path}
+              >
+                EN
+              </Link>
+              <Link
+                lang="vi"
+                aria-label="Tiếng Việt"
+                aria-current={vi ? "page" : undefined}
+                href={vi ? path : "/vi" + path}
+              >
+                VI
+              </Link>
+            </div>
+          )}
           <button
             className="icon"
             aria-label="Toggle color theme"
@@ -207,6 +232,16 @@ export function Header() {
               {t}
             </Link>
           ))}
+          {docsPage && (
+            <a
+              href="https://github.com/naminc/vnui"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobile(false)}
+            >
+              GitHub
+            </a>
+          )}
         </div>
       )}
     </header>

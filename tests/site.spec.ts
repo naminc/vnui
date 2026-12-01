@@ -17,6 +17,9 @@ test("production metadata uses the deployed origin", async ({
   await page.goto("/");
   await expect(page.locator(".release")).toContainText("v0.1.1");
   await expect(
+    page.getByRole("group", { name: "Documentation language" }),
+  ).toHaveCount(0);
+  await expect(
     page.getByRole("link", { name: "GitHub repository (opens in a new tab)" }),
   ).toHaveAttribute("href", "https://github.com/naminc/vnui");
   await expect(
@@ -82,7 +85,7 @@ test("all public routes load without browser errors or mobile overflow", async (
     expect(response?.status(), route).toBe(200);
     await expect(page.locator("main h1")).toBeVisible();
   }
-  for (const width of [375, 768, 1280]) {
+  for (const width of [320, 375, 621, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of [
       "/",
@@ -112,7 +115,9 @@ test("search shortcut, docs tabs and language navigation", async ({ page }) => {
   await expect(page.getByRole("tabpanel")).toContainText(
     "import { PhoneInput }",
   );
-  const language = page.getByRole("group", { name: "Documentation language" });
+  const language = page
+    .locator("header")
+    .getByRole("group", { name: "Documentation language" });
   await expect(language.getByRole("link", { name: "English" })).toHaveAttribute(
     "aria-current",
     "page",
@@ -287,6 +292,11 @@ test("mobile navigation, layout and persistent theme", async ({ page }) => {
     .locator(".mobile-links")
     .getByRole("link", { name: "Documentation" })
     .click();
+  await expect(
+    page
+      .locator("header")
+      .getByRole("group", { name: "Documentation language" }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Documentation menu" }).click();
   await page
     .locator(".side")
