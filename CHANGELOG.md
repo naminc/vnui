@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.2 · Unreleased
+## 0.1.2 · 2026-12-01
 
-Fixes nested borders in the Currency Input, Phone Input and Bank Selector source installed by the CLI. The website and HTTP registry already serve the corrected styles; the published npm `0.1.1` tarball does not contain them. No component API changes.
+Fixed nested borders in the Currency Input, Phone Input and Bank Selector source installed by the CLI. The npm package now includes the same corrected styles as the website and HTTP registry. No component API changes.
 
 ## 0.1.1 · 2026-12-01
 

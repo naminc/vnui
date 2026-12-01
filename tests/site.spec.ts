@@ -15,7 +15,7 @@ test("production metadata uses the deployed origin", async ({
   request,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".release")).toContainText("v0.1.1");
+  await expect(page.locator(".release")).toContainText("v0.1.2");
   await expect(
     page.getByRole("group", { name: "Documentation language" }),
   ).toHaveCount(0);
@@ -40,18 +40,18 @@ test("production metadata uses the deployed origin", async ({
   expect((await registry.json()).homepage).toBe("https://vnui.vercel.app");
 });
 
-test("changelog separates the npm release from later site changes", async ({
+test("changelog shows the published patch and its input fix", async ({
   page,
 }) => {
   await page.goto("/changelog/");
   await expect(
-    page.getByRole("heading", { name: "0.1.1 · Package update" }),
+    page.getByRole("heading", { name: "0.1.2 · Input alignment" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "0.1.2 · Unreleased" }),
+    page.getByRole("heading", { name: "0.1.1 · Package update" }),
   ).toBeVisible();
   await expect(page.locator("main")).toContainText(
-    "not included in the published npm 0.1.1 tarball",
+    "The npm package now includes the corrected composite input styles",
   );
 });
 

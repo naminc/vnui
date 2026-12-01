@@ -8,17 +8,19 @@ export default function Page() {
       <p>Changes to the library, registry and documentation.</p>
       <hr />
       <small>1 December 2026</small>
+      <h2>0.1.2 · Input alignment</h2>
+      <p>
+        The npm package now includes the corrected composite input styles.
+        Currency Input, Phone Input and Bank Selector use one aligned outer
+        border. Component APIs are unchanged.
+      </p>
+      <hr />
+      <small>1 December 2026</small>
       <h2>0.1.1 · Package update</h2>
       <p>
         The published npm package now has an updated README, a registry catalog
         with the production website as its homepage, and corrected package
         metadata. Component APIs are unchanged.
-      </p>
-      <h2>0.1.2 · Unreleased</h2>
-      <p>
-        Composite inputs now use one aligned outer border in the website
-        previews and current registry source. This visual fix is not included in
-        the published npm 0.1.1 tarball.
       </p>
       <hr />
       <small>30 November 2026</small>

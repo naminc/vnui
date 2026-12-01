@@ -83,7 +83,8 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] `npm publish --dry-run --access public` produced a 13-file `@naminc/vnui@0.1.2` package with the executable, license, README, eight registry items and production homepage. The packed Bank Selector includes the corrected composite-input CSS selector.
 - [x] Installed the actual tarball into a fresh pnpm React/TypeScript project. `vnui list` showed eight items, `init` resolved a shadcn alias, `add` installed all eight components and QR dependencies, and strict TypeScript passed. A Vite production build rendered Phone Input and VietQR through their normal source imports in Chromium with a QR image and no page errors.
 - [x] Final diff and hygiene review found no tracked build output, archive, log, environment file or Next declaration. `git diff --check` passed. The prepared changes are ready to commit and push.
-- [ ] Publish only after separate approval, then verify npm `latest`, reconcile the changelogs and create a release tag at the verified package commit.
+- [x] Published `@naminc/vnui@0.1.2` after explicit approval and npm browser 2FA. npm `latest` now resolves to `0.1.2`; the package is public. The downloaded 13-file tarball has SHA-1 `130ffe555e3bfd793f2a725d20d40f5cecdfb75c`, matching the dry run, and includes the corrected Bank Selector CSS. Public `npx @naminc/vnui@0.1.2 list` returns all eight items.
+- [ ] Reconcile the website and repository changelogs, verify the new static export and live deployment, then create a release tag at a commit whose packed contents match the published tarball.
 
 ## GitHub link — 2026-12-01
 
