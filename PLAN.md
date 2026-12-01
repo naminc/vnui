@@ -84,7 +84,8 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] Installed the actual tarball into a fresh pnpm React/TypeScript project. `vnui list` showed eight items, `init` resolved a shadcn alias, `add` installed all eight components and QR dependencies, and strict TypeScript passed. A Vite production build rendered Phone Input and VietQR through their normal source imports in Chromium with a QR image and no page errors.
 - [x] Final diff and hygiene review found no tracked build output, archive, log, environment file or Next declaration. `git diff --check` passed. The prepared changes are ready to commit and push.
 - [x] Published `@naminc/vnui@0.1.2` after explicit approval and npm browser 2FA. npm `latest` now resolves to `0.1.2`; the package is public. The downloaded 13-file tarball has SHA-1 `130ffe555e3bfd793f2a725d20d40f5cecdfb75c`, matching the dry run, and includes the corrected Bank Selector CSS. Public `npx @naminc/vnui@0.1.2 list` returns all eight items.
-- [ ] Reconcile the website and repository changelogs, verify the new static export and live deployment, then create a release tag at a commit whose packed contents match the published tarball.
+- [x] Updated the repository and website changelogs plus the homepage release label. Frozen install, registry generation, formatting, lint, typecheck, 52 unit tests, 32-page static build and 14 Playwright tests passed. The live homepage and changelog show `0.1.2`.
+- [x] Annotated tag `v0.1.2` points to release commit `671d82ebb4234b295423f78964fd5bf8c6ab7b09` and is pushed to origin. A pack dry run at that commit has SHA-1 `130ffe555e3bfd793f2a725d20d40f5cecdfb75c`, equal to the public npm tarball.
 
 ## GitHub link — 2026-12-01
 
