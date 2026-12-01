@@ -110,6 +110,16 @@ export function Header() {
           <Link href="/changelog">Changelog</Link>
         </nav>
         <div className="nav-tools">
+          <a
+            className="github-link"
+            href="https://github.com/naminc/vnui"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub repository (opens in a new tab)"
+            title="GitHub repository"
+          >
+            GitHub
+          </a>
           <Dialog.Root
             open={open}
             onOpenChange={(v) => {
@@ -211,6 +221,7 @@ export function Footer() {
         </Link>
         <span>Built for Vietnam. Made for developers.</span>
         <Link href="/docs">Docs</Link>
+        <a href="https://github.com/naminc/vnui">GitHub</a>
         <a href="/license.txt">MIT License</a>
       </div>
     </footer>

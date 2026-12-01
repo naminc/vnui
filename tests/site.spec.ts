@@ -16,6 +16,12 @@ test("production metadata uses the deployed origin", async ({
 }) => {
   await page.goto("/");
   await expect(page.locator(".release")).toContainText("v0.1.1");
+  await expect(
+    page.getByRole("link", { name: "GitHub repository (opens in a new tab)" }),
+  ).toHaveAttribute("href", "https://github.com/naminc/vnui");
+  await expect(
+    page.getByRole("contentinfo").getByRole("link", { name: "GitHub" }),
+  ).toHaveAttribute("href", "https://github.com/naminc/vnui");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://vnui.vercel.app/",

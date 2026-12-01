@@ -84,3 +84,8 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] Installed the actual tarball into a fresh pnpm React/TypeScript project. `vnui list` showed eight items, `init` resolved a shadcn alias, `add` installed all eight components and QR dependencies, and strict TypeScript passed. A Vite production build rendered Phone Input and VietQR through their normal source imports in Chromium with a QR image and no page errors.
 - [x] Final diff and hygiene review found no tracked build output, archive, log, environment file or Next declaration. `git diff --check` passed. The prepared changes are ready to commit and push.
 - [ ] Publish only after separate approval, then verify npm `latest`, reconcile the changelogs and create a release tag at the verified package commit.
+
+## GitHub link — 2026-12-01
+
+- [x] Added a direct `https://github.com/naminc/vnui` link to the header and footer without a star count or third-party logo asset. The header link has an accessible label and opens in a new tab.
+- [x] Formatting, lint, typecheck, the 32-page production build and 14 Playwright tests passed. Reviewed header and footer screenshots at 375px; the page has no horizontal overflow.

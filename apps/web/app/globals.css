@@ -205,6 +205,19 @@ nav a:hover,
   margin-left: auto;
   gap: 14px;
 }
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.78rem;
+}
+.github-link:hover {
+  background: var(--panel);
+}
 .search-trigger {
   gap: 10px;
   background: var(--panel);
