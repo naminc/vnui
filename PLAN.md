@@ -94,3 +94,4 @@ This file records completed milestones and the remaining release gates. Work in 
 
 - [x] Replaced two disconnected outline links with a compact segmented language control in the docs sidebar. The current locale has a clear monochrome state and `aria-current="page"` while both links retain their language attributes and route behavior.
 - [x] Formatting, lint, typecheck, 32-page production build and 14 Playwright tests passed. Reviewed desktop light/dark and 375px mobile screenshots; no horizontal overflow.
+- [x] Reduced the segmented control to its content width after mobile review. At a 375px viewport it measures 134px wide and 34px high; light/dark screenshots and all 14 browser tests passed without horizontal overflow.

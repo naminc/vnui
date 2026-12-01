@@ -732,11 +732,11 @@ footer {
   cursor: pointer;
 }
 .side .langs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: inline-grid;
+  grid-template-columns: max-content max-content;
   gap: 2px;
-  padding: 3px;
-  margin: 4px 0 20px;
+  padding: 2px;
+  margin: 4px 0 17px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--inset);
@@ -745,11 +745,11 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
+  min-height: 28px;
   width: auto;
-  padding: 5px 6px;
+  padding: 4px 8px;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   line-height: 1.2;
   white-space: nowrap;
 }
