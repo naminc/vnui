@@ -89,3 +89,8 @@ This file records completed milestones and the remaining release gates. Work in 
 
 - [x] Added a direct `https://github.com/naminc/vnui` link to the header and footer without a star count or third-party logo asset. The header link has an accessible label and opens in a new tab.
 - [x] Formatting, lint, typecheck, the 32-page production build and 14 Playwright tests passed. Reviewed header and footer screenshots at 375px; the page has no horizontal overflow.
+
+## Documentation language switch — 2026-12-01
+
+- [x] Replaced two disconnected outline links with a compact segmented language control in the docs sidebar. The current locale has a clear monochrome state and `aria-current="page"` while both links retain their language attributes and route behavior.
+- [x] Formatting, lint, typecheck, 32-page production build and 14 Playwright tests passed. Reviewed desktop light/dark and 375px mobile screenshots; no horizontal overflow.

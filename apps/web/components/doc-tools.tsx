@@ -81,11 +81,23 @@ export function Sidebar({ vi, segment }: { vi: boolean; segment: string }) {
         {vi ? "Danh mục tài liệu" : "Documentation menu"}
       </button>
       <div className="side-inner">
-        <div className="langs">
-          <Link lang="en" href={"/docs/" + segment}>
+        <div
+          className="langs"
+          role="group"
+          aria-label={vi ? "Ngôn ngữ tài liệu" : "Documentation language"}
+        >
+          <Link
+            lang="en"
+            aria-current={!vi ? "page" : undefined}
+            href={"/docs/" + segment}
+          >
             English
           </Link>
-          <Link lang="vi" href={"/vi/docs/" + segment}>
+          <Link
+            lang="vi"
+            aria-current={vi ? "page" : undefined}
+            href={"/vi/docs/" + segment}
+          >
             Tiếng Việt
           </Link>
         </div>

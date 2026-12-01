@@ -112,10 +112,20 @@ test("search shortcut, docs tabs and language navigation", async ({ page }) => {
   await expect(page.getByRole("tabpanel")).toContainText(
     "import { PhoneInput }",
   );
-  await page.getByRole("link", { name: "Tiếng Việt" }).click();
+  const language = page.getByRole("group", { name: "Documentation language" });
+  await expect(language.getByRole("link", { name: "English" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await language.getByRole("link", { name: "Tiếng Việt" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Số điện thoại",
   );
+  await expect(
+    page
+      .getByRole("group", { name: "Ngôn ngữ tài liệu" })
+      .getByRole("link", { name: "Tiếng Việt" }),
+  ).toHaveAttribute("aria-current", "page");
 });
 test("installation guide names the scoped package and keeps the vnui command", async ({
   page,
