@@ -14,7 +14,7 @@ export default function Page() {
         with the production website as its homepage, and corrected package
         metadata. Component APIs are unchanged.
       </p>
-      <h2>Since 0.1.1 · Unreleased</h2>
+      <h2>0.1.2 · Unreleased</h2>
       <p>
         Composite inputs now use one aligned outer border in the website
         previews and current registry source. This visual fix is not included in

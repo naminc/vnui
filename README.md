@@ -31,6 +31,8 @@ npx @naminc/vnui@latest list
 
 The CLI copies editable source into your project. Inspect `vnui.json` for the resolved installation path. Existing shadcn component aliases are read from `components.json` and resolved using `tsconfig.json`. Existing edited files require confirmation; `--overwrite` is the explicit automation flag.
 
+Run the CLI from your app's root directory, or use `--cwd`. If you moved a pnpm app after installing dependencies, run `pnpm install` in its new location before using `add`; pnpm needs to rebuild links to its virtual store.
+
 For local development from the workspace root:
 
 ```sh

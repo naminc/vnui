@@ -39,7 +39,7 @@ test("changelog separates the npm release from later site changes", async ({
     page.getByRole("heading", { name: "0.1.1 · Package update" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Since 0.1.1 · Unreleased" }),
+    page.getByRole("heading", { name: "0.1.2 · Unreleased" }),
   ).toBeVisible();
   await expect(page.locator("main")).toContainText(
     "not included in the published npm 0.1.1 tarball",
@@ -116,7 +116,7 @@ test("installation guide names the scoped package and keeps the vnui command", a
 }) => {
   await page.goto("/docs/installation/");
   await expect(page.locator("main")).toContainText("@naminc/vnui");
-  await expect(page.locator("main")).toContainText("naminc-vnui-0.1.1.tgz");
+  await expect(page.locator("main")).toContainText("naminc-vnui-0.1.2.tgz");
   await expect(page.locator("main")).toContainText(
     "npx --no-install vnui init",
   );

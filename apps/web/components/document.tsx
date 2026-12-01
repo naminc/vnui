@@ -13,7 +13,7 @@ export const paths = [
 ];
 const pack = "pnpm install\npnpm registry\ncd packages/cli\nnpm pack";
 const install =
-  "npm install --save-dev /path/to/naminc-vnui-0.1.1.tgz\nnpx --no-install vnui init\nnpx --no-install vnui add phone-input";
+  "npm install --save-dev /path/to/naminc-vnui-0.1.2.tgz\nnpx --no-install vnui init\nnpx --no-install vnui add phone-input";
 const publicInstall =
   "npx @naminc/vnui@latest init\nnpx @naminc/vnui@latest list\nnpx @naminc/vnui@latest add phone-input";
 function title(key: string, vi: boolean) {

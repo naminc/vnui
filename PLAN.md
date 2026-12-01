@@ -74,3 +74,13 @@ This file records completed milestones and the remaining release gates. Work in 
 ## VietQR documentation example — 2026-12-01
 
 - [x] Replaced the `1500000n` BigInt literal in the VietQR preview code with the equivalent supported number literal. Currency Input examples retain BigInt because that component returns BigInt values. Formatting, lint, typecheck and the 32-page production build passed; the exported VietQR page contains no `1500000n` suffix.
+
+## Patch release 0.1.2 preparation — 2026-12-01
+
+- [x] Confirmed npm `latest` is `@naminc/vnui@0.1.1` and a version lookup for `0.1.2` returns no match at audit time. Set the CLI package version to `0.1.2` while the homepage continues to label `0.1.1` as the latest published version. The website and repository changelogs mark `0.1.2` as Unreleased.
+- [x] Added guidance for moved pnpm projects to the repository and package READMEs. The earlier consumer at `D:\vnuitest` was absent during this audit, so its `node_modules` could not be repaired or retested in place.
+- [x] `pnpm install --frozen-lockfile`, `pnpm registry`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, 52 unit tests, the 32-page production build and 14 Playwright tests passed.
+- [x] `npm publish --dry-run --access public` produced a 13-file `@naminc/vnui@0.1.2` package with the executable, license, README, eight registry items and production homepage. The packed Bank Selector includes the corrected composite-input CSS selector.
+- [x] Installed the actual tarball into a fresh pnpm React/TypeScript project. `vnui list` showed eight items, `init` resolved a shadcn alias, `add` installed all eight components and QR dependencies, and strict TypeScript passed. A Vite production build rendered Phone Input and VietQR through their normal source imports in Chromium with a QR image and no page errors.
+- [x] Final diff and hygiene review found no tracked build output, archive, log, environment file or Next declaration. `git diff --check` passed. The prepared changes are ready to commit and push.
+- [ ] Publish only after separate approval, then verify npm `latest`, reconcile the changelogs and create a release tag at the verified package commit.

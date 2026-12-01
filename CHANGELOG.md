@@ -1,12 +1,12 @@
 # Changelog
 
+## 0.1.2 · Unreleased
+
+Fixes nested borders in the Currency Input, Phone Input and Bank Selector source installed by the CLI. The website and HTTP registry already serve the corrected styles; the published npm `0.1.1` tarball does not contain them. No component API changes.
+
 ## 0.1.1 · 2026-12-01
 
 Updated the npm README to describe the published package. The bundled registry catalog and package metadata now point to the production website. No component API changes.
-
-## Unreleased
-
-Fixed nested borders in the Currency Input, Phone Input and Bank Selector previews and current registry source. This change was committed after `@naminc/vnui@0.1.1` was published, so the npm `0.1.1` tarball does not contain it.
 
 ## 0.1.0 · 2026-11-30
 
