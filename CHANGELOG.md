@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.3 · Unreleased
+## 0.1.3 · 2026-12-02
 
-The CLI now resolves component aliases with TypeScript 7, whose package no longer exposes the JavaScript tsconfig parser used by earlier versions. Added a regression test for an inherited alias and expanded browser checks to Chromium, Firefox and WebKit. No component API changes. This version has not been published to npm.
+The CLI now resolves component aliases with TypeScript 7, whose package no longer exposes the JavaScript tsconfig parser used by earlier versions. Added a regression test for an inherited alias and expanded browser checks to Chromium, Firefox and WebKit. No component API changes.
 
 ## 0.1.2 · 2026-12-01
 

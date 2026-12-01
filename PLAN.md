@@ -108,4 +108,12 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] Expanded Playwright and CI to Chromium, Firefox and WebKit. Made the route sweep isolate each page to avoid test-created WebKit prefetch cancellation errors, and waited for React hydration before testing controls in the static export. Added a keyboard test for search focus, Escape and documentation tabs. All 45 browser tests passed across the three engines. Full-page 375px screenshots had no horizontal overflow in any engine; the WebKit mobile homepage was visually reviewed.
 - [x] Frozen install, formatting, lint, typecheck, 53 unit tests and the 32-page static production build passed. `git diff --check` passed. No generated registry payload, archive or Next output was added to Git.
 - [x] Rechecked the deployed homepage, sitemap, registry catalog and lunar picker page; each returned HTTP 200. npm still reports `0.1.2` as the latest public package.
-- [ ] Manual screen reader and physical-device browser checks, plus Lighthouse measurements, remain to be done. Publishing `0.1.3` requires a separate approval and npm authentication.
+- [ ] Manual screen reader and physical-device browser checks, plus Lighthouse measurements, remain to be done.
+
+## Patch release 0.1.3 — 2026-12-02
+
+- [x] CI `Validate` succeeded for commit `73a9f612db8d3f948ccc4ef995de2c47ad69e4de`. `npm publish --dry-run --access public` contained the expected 13 files and SHA-1 `8addcc1cb07b88a059363274deca93d17e07cf82`.
+- [x] Published `@naminc/vnui@0.1.3` after explicit approval and npm browser authentication. npm `latest` resolves to `0.1.3`, its public tarball SHA-1 matches the dry run, and `npx --yes @naminc/vnui@0.1.3 list` returns all eight items.
+- [x] Installed the public npm package in a fresh pnpm React/TypeScript 7 project with an inherited shadcn alias. `vnui init`, `vnui add phone-input` and strict TypeScript passed.
+- [x] Annotated tag `v0.1.3` points to release commit `73a9f612db8d3f948ccc4ef995de2c47ad69e4de` and is pushed to origin. The repository and website changelogs, homepage release label and local tarball example now show the published version.
+- [x] After the release-label update, formatting, lint, typecheck, 53 unit tests, the 32-page production build and all 45 Playwright tests across Chromium, Firefox and WebKit passed.

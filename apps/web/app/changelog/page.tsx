@@ -7,6 +7,14 @@ export default function Page() {
       <h1>Changelog</h1>
       <p>Changes to the library, registry and documentation.</p>
       <hr />
+      <small>2 December 2026</small>
+      <h2>0.1.3 · TypeScript 7 support</h2>
+      <p>
+        The CLI now installs components in TypeScript 7 projects, including
+        projects with inherited component aliases. Browser checks cover
+        Chromium, Firefox and WebKit. Component APIs are unchanged.
+      </p>
+      <hr />
       <small>1 December 2026</small>
       <h2>0.1.2 · Input alignment</h2>
       <p>

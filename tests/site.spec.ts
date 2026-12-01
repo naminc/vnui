@@ -26,7 +26,7 @@ test("production metadata uses the deployed origin", async ({
   request,
 }) => {
   await visit(page, "/");
-  await expect(page.locator(".release")).toContainText("v0.1.2");
+  await expect(page.locator(".release")).toContainText("v0.1.3");
   await expect(
     page.getByRole("group", { name: "Documentation language" }),
   ).toHaveCount(0);
@@ -55,6 +55,9 @@ test("changelog shows the published patch and its input fix", async ({
   page,
 }) => {
   await visit(page, "/changelog/");
+  await expect(
+    page.getByRole("heading", { name: "0.1.3 · TypeScript 7 support" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "0.1.2 · Input alignment" }),
   ).toBeVisible();
@@ -171,7 +174,7 @@ test("installation guide names the scoped package and keeps the vnui command", a
 }) => {
   await visit(page, "/docs/installation/");
   await expect(page.locator("main")).toContainText("@naminc/vnui");
-  await expect(page.locator("main")).toContainText("naminc-vnui-0.1.2.tgz");
+  await expect(page.locator("main")).toContainText("naminc-vnui-0.1.3.tgz");
   await expect(page.locator("main")).toContainText(
     "npx --no-install vnui init",
   );
