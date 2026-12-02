@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased — 0.1.5
+## 0.1.5 · 2026-12-02
 
-Update the CLI's Windows process-spawning dependency from `cross-spawn@7.0.6` to patched `7.1.0`. The published `0.1.4` package is unchanged. No component source or CLI command behavior changes.
+Updated the CLI's Windows process-spawning dependency from `cross-spawn@7.0.6` to patched `7.1.0`. No component source or CLI command behavior changes.
 
 ## 0.1.4 · 2026-12-02
 

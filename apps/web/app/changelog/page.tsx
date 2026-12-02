@@ -8,6 +8,13 @@ export default function Page() {
       <p>Changes to the library, registry and documentation.</p>
       <hr />
       <small>2 December 2026</small>
+      <h2>0.1.5 · Windows CLI dependency patch</h2>
+      <p>
+        The CLI now uses patched cross-spawn 7.1.0 when installing component
+        dependencies on Windows. Component source and commands are unchanged.
+      </p>
+      <hr />
+      <small>2 December 2026</small>
       <h2>0.1.4 · Installation documentation</h2>
       <p>
         The npm package README now starts with installing component source into

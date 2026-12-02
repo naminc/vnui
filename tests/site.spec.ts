@@ -26,7 +26,7 @@ test("production metadata uses the deployed origin", async ({
   request,
 }) => {
   await visit(page, "/");
-  await expect(page.locator(".release")).toContainText("v0.1.4");
+  await expect(page.locator(".release")).toContainText("v0.1.5");
   await expect(
     page.getByRole("group", { name: "Documentation language" }),
   ).toHaveCount(0);
@@ -55,6 +55,9 @@ test("changelog shows the published patch and its input fix", async ({
   page,
 }) => {
   await visit(page, "/changelog/");
+  await expect(
+    page.getByRole("heading", { name: "0.1.5 · Windows CLI dependency patch" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "0.1.4 · Installation documentation" }),
   ).toBeVisible();
