@@ -856,6 +856,9 @@ footer {
 .directory {
   grid-template-columns: 1fr 1fr;
 }
+.docs article > .codeblock + .directory {
+  margin-top: 20px;
+}
 .directory a,
 .docpage-links a {
   border: 1px solid var(--line);

@@ -208,6 +208,25 @@ test("landing CTA leads to three install steps in English and Vietnamese", async
     "Tailwind CSS và shadcn/ui là tùy chọn",
   );
 });
+
+test("introduction links are separated from the install command", async ({
+  page,
+}) => {
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ["/docs/", "/vi/docs/"]) {
+      await visit(page, route);
+      const code = await page.locator("main .codeblock").boundingBox();
+      const links = await page.locator("main .directory").boundingBox();
+      expect(code, `${route} code box`).not.toBeNull();
+      expect(links, `${route} links box`).not.toBeNull();
+      expect(
+        links!.y - (code!.y + code!.height),
+        `${route} at ${width}px`,
+      ).toBeGreaterThanOrEqual(16);
+    }
+  }
+});
 test("installation code copies the public CLI command", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", {
