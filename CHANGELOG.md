@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 0.1.5
+
+Update the CLI's Windows process-spawning dependency from `cross-spawn@7.0.6` to patched `7.1.0`. The published `0.1.4` package is unchanged. No component source or CLI command behavior changes.
+
 ## 0.1.4 · 2026-12-02
 
 Reordered the project and package READMEs around installing editable components into an existing app. The website now shows a three-step consumer setup, distinguishes optional Tailwind and shadcn tooling, and documents installation paths, common props and component feedback in both languages. No component or CLI behavior changes.

@@ -8,7 +8,7 @@ import { catalog, type Slug } from "@/lib/catalog";
 export function Code({ text }: { text: string }) {
   return (
     <div className="codeblock">
-      <pre>
+      <pre tabIndex={0}>
         <code>
           {text
             .split(

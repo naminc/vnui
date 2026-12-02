@@ -165,6 +165,16 @@ test("search shortcut, docs tabs and language navigation", async ({ page }) => {
       .getByRole("group", { name: "Ngôn ngữ tài liệu" })
       .getByRole("link", { name: "Tiếng Việt" }),
   ).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  const vietnameseHtml = await page.request.get(
+    "/vi/docs/components/phone-input/",
+  );
+  expect(await vietnameseHtml.text()).toMatch(/<html lang="vi"/);
+  await page
+    .getByRole("group", { name: "Ngôn ngữ tài liệu" })
+    .getByRole("link", { name: "English" })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 test("search and documentation tabs work by keyboard", async ({ page }) => {
   await visit(page, "/");
@@ -447,4 +457,36 @@ test("mobile navigation, layout and persistent theme", async ({ page }) => {
   expect(pre).not.toBeNull();
   expect(copy).not.toBeNull();
   expect(pre!.x + pre!.width).toBeLessThanOrEqual(copy!.x);
+});
+
+test("mobile menu closes on Escape and code can receive keyboard focus", async ({
+  page,
+  browserName,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await visit(page, "/docs/");
+  const menu = page.getByRole("button", { name: "Toggle navigation" });
+  await menu.focus();
+  await menu.press("Space");
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  const firstLink = page
+    .locator(".mobile-links")
+    .getByRole("link", { name: "Documentation" });
+  if (browserName === "webkit") {
+    // WebKit's default full-keyboard-access setting can skip links on Tab.
+    await firstLink.focus();
+  } else {
+    await menu.press("Tab");
+  }
+  await expect(firstLink).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(menu).toBeFocused();
+
+  const code = page.locator("main .codeblock pre").first();
+  await code.focus();
+  await expect(code).toBeFocused();
+  expect(
+    await code.evaluate((element) => element.scrollWidth > element.clientWidth),
+  ).toBe(true);
 });

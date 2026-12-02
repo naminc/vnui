@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Input } from "./ui/input";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   Search,
@@ -72,10 +72,14 @@ export function Header() {
   const [open, setOpen] = useState(false),
     [mobile, setMobile] = useState(false),
     [query, setQuery] = useState("");
+  const mobileButton = useRef<HTMLButtonElement>(null);
   const path = usePathname();
   const vi = path.startsWith("/vi/");
   const docs = vi ? "/vi/docs" : "/docs";
   const docsPage = path === docs || path.startsWith(docs + "/");
+  useEffect(() => {
+    document.documentElement.lang = vi ? "vi" : "en";
+  }, [vi]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -116,7 +120,11 @@ export function Header() {
             href="https://github.com/naminc/vnui"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub repository (opens in a new tab)"
+            aria-label={
+              vi
+                ? "Kho mã nguồn GitHub (mở tab mới)"
+                : "GitHub repository (opens in a new tab)"
+            }
             title="GitHub repository"
           >
             GitHub
@@ -129,7 +137,7 @@ export function Header() {
             }}
           >
             <Dialog.Trigger
-              aria-label={vi ? "Tìm tài liệu" : "Search documentation"}
+              aria-label={vi ? "Tìm tài liệu… K" : "Search documentation… K"}
               className="search-trigger"
             >
               <Search size={15} />
@@ -151,14 +159,17 @@ export function Header() {
                   <Search size={17} />
                   <Input
                     autoFocus
-                    aria-label="Search pages"
+                    aria-label={vi ? "Tìm trang" : "Search pages"}
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={
                       vi ? "Tên thành phần…" : "Find a page or component…"
                     }
                   />
-                  <Dialog.Close className="icon" aria-label="Close search">
+                  <Dialog.Close
+                    className="icon"
+                    aria-label={vi ? "Đóng tìm kiếm" : "Close search"}
+                  >
                     <X />
                   </Dialog.Close>
                 </div>
@@ -169,7 +180,7 @@ export function Header() {
                     </Link>
                   ))}
                   {!items.length && (
-                    <p>
+                    <p role="status">
                       {vi ? "Không tìm thấy kết quả." : "No matching pages."}
                     </p>
                   )}
@@ -185,7 +196,7 @@ export function Header() {
             >
               <Link
                 lang="en"
-                aria-label="English"
+                aria-label="EN English"
                 aria-current={!vi ? "page" : undefined}
                 href={vi ? path.slice(3) : path}
               >
@@ -193,7 +204,7 @@ export function Header() {
               </Link>
               <Link
                 lang="vi"
-                aria-label="Tiếng Việt"
+                aria-label="VI Tiếng Việt"
                 aria-current={vi ? "page" : undefined}
                 href={vi ? path : "/vi" + path}
               >
@@ -203,7 +214,7 @@ export function Header() {
           )}
           <button
             className="icon"
-            aria-label="Toggle color theme"
+            aria-label={vi ? "Đổi giao diện sáng/tối" : "Toggle color theme"}
             onClick={() => {
               const t = document.documentElement.dataset.theme !== "light";
               document.documentElement.dataset.theme = t ? "light" : "dark";
@@ -216,17 +227,31 @@ export function Header() {
             <Moon className="moon" />
           </button>
           <button
-            aria-label="Toggle navigation"
+            ref={mobileButton}
+            aria-label={vi ? "Bật/tắt điều hướng" : "Toggle navigation"}
             aria-expanded={mobile}
+            aria-controls={mobile ? "mobile-navigation" : undefined}
             className="icon mobile-nav"
             onClick={() => setMobile(!mobile)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setMobile(false);
+            }}
           >
             <Menu />
           </button>
         </div>
       </div>
       {mobile && (
-        <div className="mobile-links">
+        <div
+          id="mobile-navigation"
+          className="mobile-links"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setMobile(false);
+              mobileButton.current?.focus();
+            }
+          }}
+        >
           {pages.slice(0, 6).map(([u, t]) => (
             <Link key={u} href={u} onClick={() => setMobile(false)}>
               {t}

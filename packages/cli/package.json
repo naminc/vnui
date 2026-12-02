@@ -1,6 +1,6 @@
 {
   "name": "@naminc/vnui",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Install editable Vietnamese React components.",
   "license": "MIT",
   "repository": {
@@ -32,7 +32,7 @@
     "README.md"
   ],
   "dependencies": {
-    "jsonc-parser": "3.3.1",
-    "cross-spawn": "7.0.6"
+    "cross-spawn": "7.1.0",
+    "jsonc-parser": "3.3.1"
   }
 }

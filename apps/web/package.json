@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node ../../scripts/registry.mjs && next dev",
-    "build": "node ../../scripts/registry.mjs && next build --webpack && node ../../scripts/flatten-rsc.mjs"
+    "build": "node ../../scripts/registry.mjs && next build --webpack && node ../../scripts/flatten-rsc.mjs && node ../../scripts/localize-export.mjs"
   },
   "dependencies": {
     "@vnui/registry": "workspace:*",

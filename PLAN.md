@@ -145,3 +145,18 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] Annotated tag `v0.1.4` points to release source commit `693b097734eb29462efdc5916cf8cf5102a357cc` and is pushed to origin. The repository and website changelogs plus homepage release label now identify the published version.
 - [x] After the release-label updates, formatting, lint, typecheck, 53 unit tests, the 32-page production build and all 51 Playwright tests across Chromium, Firefox and WebKit passed. Final diff and generated-file review found no tracked build output or archive.
 - [ ] Manual screen reader, physical-device and Lighthouse checks remain open.
+
+## Accessibility and performance audit — 2026-12-02
+
+- [x] Audited the deployed `@naminc/vnui@0.1.4` site and a local static production export. Two Lighthouse runs per mobile/desktop profile on the homepage, Installation, Phone Input and VietQR were recorded for production and local before/after builds in `docs/accessibility-audit-2026-12-02.md`. Lighthouse accessibility and SEO were 100 in every run; variable mobile performance scores do not establish an overall speed improvement.
+- [x] Fixed the exported Vietnamese pages' incorrect root language, accessible-name mismatches, keyboard access to scrollable code, and Escape handling in the mobile menu. Added a status announcement for empty search results, grouped category filters, and preloaded the homepage hero SVG. Added browser regressions for language and menu/code keyboard behavior.
+- [x] Scanned 60 route/viewport/theme states with axe before and after: 126 label-name and 34 scroll-region affected nodes before, zero reported violations after. A separate 64-state sweep of all eight previews at 320/375/768/1440px in both themes found no runtime errors or horizontal overflow. Four before/after screenshot pairs were visually reviewed and byte-identical.
+- [ ] NVDA, physical iOS/Android browsers, actual browser zoom, and post-deployment Lighthouse remain to be checked. Automated results do not prove complete WCAG 2.2 AA conformance.
+- [x] Final validation: `pnpm install --frozen-lockfile`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (53 passed), `pnpm build` (32 static pages, 12 Vietnamese HTML pages localized) and `pnpm e2e` (54 passed across Chromium, Firefox and WebKit). The initial formatting check identified two newly written files; Prettier fixed them and the repeated check passed.
+
+## Public CLI consumer installation audit — 2026-12-02
+
+- [x] Tested public `@naminc/vnui@0.1.4` in fresh Vite/React/TypeScript apps with npm, Yarn and Bun, and a fresh Next.js App Router app with pnpm. `list`, `init`, `add`, default and shadcn custom aliases, automatic VietQR dependencies, TypeScript and production builds passed. npm Vite installed all eight components. Details are in `docs/consumer-install-audit-2026-12-02.md`.
+- [x] Verified an edited component blocks a multi-item noninteractive install before other files are written. Interactive `n` preserved it, interactive `y` and explicit `--overwrite` replaced it. Repeated `init` preserved `vnui.json`.
+- [x] Found public `0.1.4` includes vulnerable `cross-spawn@7.0.6` on Windows. Prepared unpublished `0.1.5` with patched `7.1.0`. A 13-file local tarball installed in another clean Vite app; `init`, `add vietqr`, typecheck, build and Chromium QR render passed, and `npm audit` reported zero vulnerabilities. Publishing remains unapproved.
+- [x] After the patch, frozen install, formatting, lint, typecheck, 53 unit tests, the 32-page static build and all 54 Playwright checks across Chromium, Firefox and WebKit passed. The website release label remains at public `0.1.4`.

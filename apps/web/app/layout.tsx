@@ -38,7 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch{}",
+              "try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch{}document.documentElement.lang=location.pathname.startsWith('/vi/docs')?'vi':'en'",
           }}
         />
       </head>

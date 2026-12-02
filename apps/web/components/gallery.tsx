@@ -34,7 +34,7 @@ export function Gallery() {
   return (
     <>
       <div className="filterbar">
-        <div className="filters" aria-label="Component categories">
+        <div className="filters" role="group" aria-label="Component categories">
           {["Featured", "Forms", "Finance", "Dates", "Search"].map((f, i) => (
             <button aria-pressed={f === filter} key={f} onClick={() => set(f)}>
               {i === 0 && <LayoutGrid size={13} />} {f}

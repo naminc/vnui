@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { preload } from "react-dom";
 import {
   BookOpen,
   Boxes,
@@ -12,6 +13,7 @@ import { Gallery } from "@/components/gallery";
 import { pageMeta } from "@/lib/meta";
 export const metadata = pageMeta("Vietnamese UI components", "/");
 export default function Home() {
+  preload("/vietnam.svg", { as: "image", fetchPriority: "high" });
   return (
     <>
       <section className="hero">
