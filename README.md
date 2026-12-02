@@ -32,7 +32,7 @@ Use an existing React 19 and TypeScript project that supports CSS imports and ta
    }
    ```
 
-3. Start your app. The field formats the entered number as you type. The example was built and rendered in an independent React/TypeScript project using the published `0.1.3` package.
+3. Start your app. The field formats the entered number as you type. The example was built and rendered in an independent React/TypeScript project using the published `0.1.4` package.
 
 `vnui init` writes `vnui.json` with the resolved source directory. The import above assumes the default `src/components/vnui` directory; adjust it if `vnui.json` points elsewhere. In a Next.js App Router client component, add `"use client";` as the first line. If your project has an `@/*` alias, you may instead import from `@/components/vnui/components/phone-input` when that matches your configured path.
 

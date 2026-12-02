@@ -8,6 +8,14 @@ export default function Page() {
       <p>Changes to the library, registry and documentation.</p>
       <hr />
       <small>2 December 2026</small>
+      <h2>0.1.4 · Installation documentation</h2>
+      <p>
+        The npm package README now starts with installing component source into
+        an existing React app. The website and project README explain the same
+        three-step workflow. Component and CLI behavior are unchanged.
+      </p>
+      <hr />
+      <small>2 December 2026</small>
       <h2>0.1.3 · TypeScript 7 support</h2>
       <p>
         The CLI now installs components in TypeScript 7 projects, including
