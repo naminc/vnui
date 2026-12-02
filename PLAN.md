@@ -131,3 +131,13 @@ This file records completed milestones and the remaining release gates. Work in 
 
 - [x] Reproduced the adjacent borders between the introductory install command and the documentation link cards. Added 20px of space to this specific document layout.
 - [x] Reviewed 1440px desktop and 375px mobile screenshots of the production export. The new geometry regression check passed in Chromium, Firefox and WebKit for both English and Vietnamese introductions.
+
+## Patch release 0.1.4 preparation — 2026-12-02
+
+- [x] Confirmed npm `latest` is `@naminc/vnui@0.1.3`; a lookup for `0.1.4` returned no match at preparation time. The deployed English introduction and Installation pages returned HTTP 200 with the consumer-first instructions.
+- [x] Set the CLI package version to `0.1.4` and kept the website release label at the published `0.1.3`. The Unreleased changelog identifies `0.1.4` as prepared, not published.
+- [x] `npm publish --dry-run --access public` and `npm pack` produced the same 13-file archive with SHA-1 `365d9dddc873218ee43c91f87bfbd4e66bafb6c7`. It includes the MIT license, executable `vnui`, updated package README, eight registry items and a catalog whose homepage is `https://vnui.vercel.app`.
+- [x] Compared the prepared tarball against the public `0.1.3` archive: only `package.json` and `README.md` differ. Component payloads, registry catalog and CLI behavior are byte-identical.
+- [x] Installed the packed `0.1.4` archive into a new React 19 / TypeScript 7 / Vite 8 app. `vnui list`, `init`, `add phone-input` and the documented import passed TypeScript and production build. Chromium rendered the field, formatted a synthetic input as `0912 345 678`, and reported no page error.
+- [x] `pnpm install --frozen-lockfile`, `pnpm registry`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, 53 unit tests, the 32-page production build and all 51 Playwright tests across Chromium, Firefox and WebKit passed.
+- [ ] Commit, push and confirm CI for the prepared release. npm publishing, the public version lookup and release tag require a separate approved release step.

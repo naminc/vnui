@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Unreleased (0.1.4 prepared)
 
 Reordered the project and package READMEs around installing editable components into an existing app. The website now shows a three-step consumer setup, distinguishes optional Tailwind and shadcn tooling, and documents installation paths, common props and component feedback in both languages. No component or CLI behavior changes.
 
