@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Reordered the project and package READMEs around installing editable components into an existing app. The website now shows a three-step consumer setup, distinguishes optional Tailwind and shadcn tooling, and documents installation paths, common props and component feedback in both languages. No component or CLI behavior changes.
+
 ## 0.1.3 · 2026-12-02
 
 The CLI now resolves component aliases with TypeScript 7, whose package no longer exposes the JavaScript tsconfig parser used by earlier versions. Added a regression test for an inherited alias and expanded browser checks to Chromium, Firefox and WebKit. No component API changes.

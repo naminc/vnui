@@ -72,7 +72,7 @@ test("changelog shows the published patch and its input fix", async ({
 test("all public routes load without browser errors or mobile overflow", async ({
   context,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   const errors: string[] = [];
   async function check(route: string, width?: number) {
     const page = await context.newPage();
@@ -89,6 +89,15 @@ test("all public routes load without browser errors or mobile overflow", async (
     const response = await visit(page, route);
     expect(response?.status(), route).toBe(200);
     await expect(page.locator("main h1")).toBeVisible();
+    const slug = componentSlugs.find((name) =>
+      route.endsWith(`/components/${name}/`),
+    );
+    if (slug) {
+      await expect(page.locator("main")).toContainText(
+        `npx @naminc/vnui@latest add ${slug}`,
+      );
+      await expect(page.locator("table.props tbody tr").first()).toBeVisible();
+    }
     if (width) {
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - innerWidth,
@@ -169,18 +178,57 @@ test("search and documentation tabs work by keyboard", async ({ page }) => {
     page.getByRole("tab", { name: "Code", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
 });
-test("installation guide names the scoped package and keeps the vnui command", async ({
+test("landing CTA leads to three install steps in English and Vietnamese", async ({
   page,
 }) => {
+  await visit(page, "/");
+  const start = page.locator(".start-flow");
+  await expect(start.locator("li")).toHaveCount(3);
+  await expect(start).toContainText("npx @naminc/vnui@latest add phone-input");
+  await page.getByRole("link", { name: "Get Started" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Installation",
+  );
+  const steps = page.locator(".install-steps li");
+  await expect(steps).toHaveCount(3);
+  await expect(steps.nth(0)).toContainText("npx @naminc/vnui@latest init");
+  await expect(steps.nth(1)).toContainText(
+    "npx @naminc/vnui@latest add phone-input",
+  );
+  await expect(steps.nth(2)).toContainText(
+    "./components/vnui/components/phone-input",
+  );
+  await expect(page.locator("main")).toContainText(
+    "Tailwind CSS and shadcn/ui are optional",
+  );
+  await visit(page, "/vi/docs/installation/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cài đặt");
+  await expect(page.locator(".install-steps li")).toHaveCount(3);
+  await expect(page.locator("main")).toContainText(
+    "Tailwind CSS và shadcn/ui là tùy chọn",
+  );
+});
+test("installation code copies the public CLI command", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (value: string) => {
+          (window as Window & { copiedText?: string }).copiedText = value;
+        },
+      },
+    });
+  });
   await visit(page, "/docs/installation/");
-  await expect(page.locator("main")).toContainText("@naminc/vnui");
-  await expect(page.locator("main")).toContainText("naminc-vnui-0.1.3.tgz");
-  await expect(page.locator("main")).toContainText(
-    "npx --no-install vnui init",
-  );
-  await expect(page.locator("main")).toContainText(
-    "npx @naminc/vnui@latest init",
-  );
+  const button = page.locator(".install-steps li .copy").first();
+  await hydrated(button);
+  await button.click();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => (window as Window & { copiedText?: string }).copiedText,
+      ),
+    )
+    .toBe("npx @naminc/vnui@latest init");
 });
 test("chooses a leap lunar month and emits its Gregorian civil date", async ({
   page,

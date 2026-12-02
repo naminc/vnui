@@ -2,107 +2,122 @@
 
 **Built for Vietnam. Made for developers.**
 
-Beautiful, open-source UI components built for Vietnamese applications. Powered by React, TypeScript, and Tailwind CSS.
+Editable React and TypeScript components for Vietnamese applications. The `@naminc/vnui` npm package is a **source installer**: its `vnui` CLI copies the selected component, helpers, styles and local data into your app. Import the copied file from your project, not from `@naminc/vnui`.
 
-vn/ui copies editable React source, styles and the required local data into your app. The documentation and playground run those same components. Forms, search, date conversion and QR generation operate on the device.
+[Documentation](https://vnui.vercel.app/docs/) · [Components](https://vnui.vercel.app/docs/components/) · [Vietnamese documentation](https://vnui.vercel.app/vi/docs/)
 
-## Run the project
+## Requirements
 
-Use Node.js 22.14 or newer with Corepack. On Node installations that omit Corepack, install the pinned pnpm version in package.json.
+Use an existing React 19 and TypeScript project that supports CSS imports and targets ES2020 or newer. The CLI requires Node.js 22.14 or newer. Tailwind CSS and shadcn/ui are optional; installed components include their own CSS. Run the commands from your app's root directory.
+
+## Quick start
+
+1. Initialize the installation path and add a component:
+
+   ```sh
+   npx @naminc/vnui@latest init
+   npx @naminc/vnui@latest add phone-input
+   ```
+
+2. In a project with `src/App.tsx` and the default installation path, import the copied source and render it:
+
+   ```tsx
+   import { useState } from "react";
+   import { PhoneInput } from "./components/vnui/components/phone-input";
+
+   export function App() {
+     const [phone, setPhone] = useState("");
+
+     return <PhoneInput value={phone} onValueChange={setPhone} />;
+   }
+   ```
+
+3. Start your app. The field formats the entered number as you type. The example was built and rendered in an independent React/TypeScript project using the published `0.1.3` package.
+
+`vnui init` writes `vnui.json` with the resolved source directory. The import above assumes the default `src/components/vnui` directory; adjust it if `vnui.json` points elsewhere. In a Next.js App Router client component, add `"use client";` as the first line. If your project has an `@/*` alias, you may instead import from `@/components/vnui/components/phone-input` when that matches your configured path.
+
+Run `npx @naminc/vnui@latest list` to see all available names. Use `add` again to install another component. You can edit the installed TypeScript and CSS directly.
+
+## Components
+
+| Component                                                                       | Use                                                                       |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [Phone Input](https://vnui.vercel.app/docs/components/phone-input/)             | Format domestic and `+84` numbers and emit a normalized value when valid. |
+| [Currency Input](https://vnui.vercel.app/docs/components/currency-input/)       | Edit whole VND amounts as `bigint` with grouping and range validation.    |
+| [Address Picker](https://vnui.vercel.app/docs/components/address-picker/)       | Search provinces and wards in a versioned local directory.                |
+| [Bank Selector](https://vnui.vercel.app/docs/components/bank-selector/)         | Search the bundled bank list or supply your own entries.                  |
+| [VietQR](https://vnui.vercel.app/docs/components/vietqr/)                       | Generate transfer instructions locally and download PNG or SVG.           |
+| [Tax Code Input](https://vnui.vercel.app/docs/components/tax-code-input/)       | Check documented identifier formats.                                      |
+| [Lunar Date Picker](https://vnui.vercel.app/docs/components/lunar-date-picker/) | Convert dates in Vietnam time, including leap months.                     |
+| [Vietnamese Search](https://vnui.vercel.app/docs/components/vietnamese-search/) | Match Vietnamese text with or without accents.                            |
+
+## Forms and styling
+
+Most fields accept `defaultValue` for standalone use, or `value` and `onValueChange` for controlled use. For React Hook Form, install `react-hook-form` in your app and connect its `Controller` to those props:
+
+```tsx
+import { Controller, useForm } from "react-hook-form";
+import { PhoneInput } from "./components/vnui/components/phone-input";
+
+export function PhoneForm({ onSubmit }: { onSubmit: (phone: string) => void }) {
+  const { control, handleSubmit } = useForm<{ phone: string }>({
+    defaultValues: { phone: "" },
+  });
+
+  return (
+    <form onSubmit={handleSubmit(({ phone }) => onSubmit(phone))}>
+      <Controller
+        name="phone"
+        control={control}
+        render={({ field }) => (
+          <PhoneInput
+            name={field.name}
+            value={field.value}
+            onValueChange={field.onChange}
+            onBlur={field.onBlur}
+            ref={field.ref}
+          />
+        )}
+      />
+      <button type="submit">Save</button>
+    </form>
+  );
+}
+```
+
+Use synthetic data in examples and avoid logging real phone or payment details. For Next.js App Router, put `"use client";` at the top of this form file. Edit the installed stylesheet or set its `--vn-input`, `--vn-ink`, `--vn-border` and `--vn-focus` CSS variables.
+
+The CLI reads TypeScript aliases and an optional shadcn `components.json`. It does not silently overwrite edited files: confirm interactively or use `--overwrite` only when replacement is intentional. Pass `--cwd` to target a different app directory. If a pnpm project was moved after installing dependencies, run `pnpm install` at its new location before `vnui add`.
+
+## Data and validation limits
+
+The address snapshot covers 34 provincial and 3,321 commune-level units through 20 September 2026. Historical three-level addresses need a separate crosswalk. The lunar table covers 1976–2099. The bundled bank list has nine curated entries and accepts custom entries. See [dataset and third-party notices](THIRD_PARTY.md) and [identifier sources](docs/identifiers.md).
+
+Phone and tax validation check formats; they do not establish subscriber activity or taxpayer registration. VietQR creates payment instructions; it does not verify an account owner or a completed transfer. Keep account numbers and other personal data out of logs and examples.
+
+## Develop vn/ui
+
+Contributors can clone this repository and run the documentation website locally. Use Node.js 22.14 or newer and the pinned pnpm version in `package.json`:
 
 ```sh
 corepack enable pnpm
 pnpm install --frozen-lockfile
-pnpm registry
 pnpm dev
 ```
 
-Open http://localhost:3000. English documentation starts at /docs and Vietnamese at /vi/docs. The production build exports static assets to apps/web/out. Canonical links, sitemap and registry homepage default to https://vnui.vercel.app; set SITE_URL to override the origin for another deployment.
-
-## Install components in another app
-
-The public package is `@naminc/vnui`; the installed CLI command is `vnui`. In a React 19 TypeScript app with CSS imports and an ES2020 or newer target, run:
-
-```sh
-npx @naminc/vnui@latest init
-npx @naminc/vnui@latest add phone-input currency-input
-npx @naminc/vnui@latest list
-```
-
-The CLI copies editable source into your project. Inspect `vnui.json` for the resolved installation path. Existing shadcn component aliases are read from `components.json` and resolved using `tsconfig.json`. Existing edited files require confirmation; `--overwrite` is the explicit automation flag.
-
-Run the CLI from your app's root directory, or use `--cwd`. If you moved a pnpm app after installing dependencies, run `pnpm install` in its new location before using `add`; pnpm needs to rebuild links to its virtual store.
-
-For local development from the workspace root:
+Open `http://localhost:3000`. The web app regenerates registry files for development and build. To run the checks:
 
 ```sh
 pnpm registry
-pnpm cli init --cwd ../my-react-app
-pnpm cli add phone-input currency-input --cwd ../my-react-app
-pnpm cli list
-```
-
-Alternatively, run `npm pack` in `packages/cli` after building the registry. Install the resulting archive as a dev dependency in the consumer, then run `npx --no-install vnui init` and `npx --no-install vnui add phone-input`.
-
-The unscoped `vnui` name was rejected by npm because it is too similar to an existing package. Use the scoped package name in `npx` commands.
-
-The npm package is built from `packages/cli`. For future releases, check `npm pack --dry-run` there, authenticate with npm and publish only with release approval. A published package version cannot be reused.
-
-## Components
-
-| Component         | What it does                                                                    |
-| ----------------- | ------------------------------------------------------------------------------- |
-| phone-input       | Formats domestic and +84 numbers, emits normalized E.164 when valid.            |
-| currency-input    | Edits integer VND using bigint, digit grouping and range validation.            |
-| address-picker    | Searches a versioned two-level directory and clears dependent selections.       |
-| bank-selector     | Searches nine curated bank records or a supplied directory.                     |
-| vietqr            | Encodes local NAPAS247 transfer instructions with CRC and PNG/SVG download.     |
-| tax-code-input    | Validates organization, branch and personal identifier formats.                 |
-| lunar-date-picker | Selects UTC+7 civil dates and displays the corresponding Vietnamese lunar date. |
-| vietnamese-search | Normalizes Unicode, matches accents optionally and highlights original text.    |
-
-## Usage
-
-With the common @/* source alias and default component directory:
-
-```tsx
-"use client";
-import { useState } from "react";
-import { CurrencyInput } from "@/components/vnui/components/currency-input";
-
-export function AmountField() {
-  const [amount, setAmount] = useState<bigint | null>(1500000n);
-  return <CurrencyInput value={amount} onValueChange={setAmount} min={0n} />;
-}
-```
-
-Use defaultValue for an uncontrolled field. For React Hook Form, map Controller's field.value and field.onChange to value and onValueChange. Edit the copied source or customize the CSS variables --vn-input, --vn-ink, --vn-border and --vn-focus.
-
-## Workspace
-
-- apps/web — static Next.js App Router site, self-hosted Geist fonts, bilingual reference and playground.
-- packages/registry — component source, pure utilities, local data and unit tests.
-- packages/cli — source installer and generated bundled registry.
-- scripts — registry build, calendar generator and local preview server.
-- docs — provenance and coverage. See [third-party notices](THIRD_PARTY.md).
-- tests — Playwright checks against the production export.
-
-## Validation
-
-```sh
 pnpm format:check
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium firefox webkit
 pnpm e2e
 ```
 
-The web dev and build scripts regenerate registry artifacts automatically. The public shadcn catalog is at https://vnui.vercel.app/r/registry.json, with items at `/r/<component>.json`. An initialized shadcn consumer can run `pnpm dlx shadcn@latest add https://vnui.vercel.app/r/phone-input.json`. For local development, use `http://localhost:3000/r/phone-input.json`.
+The workspace contains `apps/web` (static Next.js documentation), `packages/registry` (component source and local data), `packages/cli` (the source installer), `scripts` (build tools) and `tests` (browser checks). The production build exports static assets to `apps/web/out`. See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and [PLAN.md](PLAN.md) before changing source. Original project code is [MIT licensed](LICENSE); preserve third-party notices when redistributing installed source.
 
-## Coverage and contribution
-
-The address snapshot covers 34 provincial and 3,321 commune-level units through 20 September 2026. Legacy three-level migration needs a separate crosswalk. The lunar table covers 1976–2099. Bank coverage is curated and extensible. Format validation and QR generation do not establish subscriber activity, taxpayer registration, account ownership or payment completion. See [the source profiles](docs/identifiers.md).
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and [PLAN.md](PLAN.md) before changing source. Original code is [MIT licensed](LICENSE). Preserve embedded third-party notices when distributing source.
+Maintainers can use `pnpm cli` against another local app or `npm pack` in `packages/cli` to test an unpublished archive. The public shadcn registry is at [vnui.vercel.app/r/registry.json](https://vnui.vercel.app/r/registry.json). npm publishing requires separate release approval.

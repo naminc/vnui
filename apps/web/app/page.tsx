@@ -27,8 +27,8 @@ export default function Home() {
               <span>Made for developers.</span>
             </h1>
             <p>
-              Beautiful, open-source UI components built for Vietnamese
-              applications. Powered by React, TypeScript, and Tailwind CSS.
+              Open-source React and TypeScript components for Vietnamese apps.
+              Add only what you need and own the installed source.
             </p>
             <div className="actions">
               <Link className="btn primary" href="/docs/installation">
@@ -48,6 +48,42 @@ export default function Home() {
             aria-label="A dotted map of Vietnam with markers for Hà Nội, Đà Nẵng and Hồ Chí Minh"
           />
         </div>
+      </section>
+      <section className="wrap start-flow" aria-labelledby="start-heading">
+        <div className="eyebrow">
+          <i />
+          START IN YOUR PROJECT
+        </div>
+        <div className="section-heading">
+          <div>
+            <h2 id="start-heading">Install. Import. Build.</h2>
+            <p>The CLI copies editable source into your existing React app.</p>
+          </div>
+          <Link className="all-link" href="/docs/installation">
+            Installation guide <span>↗</span>
+          </Link>
+        </div>
+        <ol className="start-steps">
+          <li>
+            <span>01 / Initialize</span>
+            <code>npx @naminc/vnui@latest init</code>
+            <p>Choose the source directory in your app.</p>
+          </li>
+          <li>
+            <span>02 / Add</span>
+            <code>npx @naminc/vnui@latest add phone-input</code>
+            <p>Copy one component and its required files.</p>
+          </li>
+          <li>
+            <span>03 / Use</span>
+            <code>
+              {
+                'import { PhoneInput } from "./components/vnui/components/phone-input"'
+              }
+            </code>
+            <p>Use this path from src/App.tsx, then customize the source.</p>
+          </li>
+        </ol>
       </section>
       <section className="wrap showcase">
         <div className="eyebrow">

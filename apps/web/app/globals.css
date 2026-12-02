@@ -420,6 +420,41 @@ nav a:hover,
 .showcase {
   padding: 45px 0 47px;
 }
+.start-flow {
+  padding: 38px 0 35px;
+  border-bottom: 1px solid var(--line);
+}
+.start-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.start-steps li {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.start-steps span {
+  display: block;
+  color: var(--muted);
+  font:
+    11px var(--font-geist-mono),
+    monospace;
+  margin-bottom: 12px;
+}
+.start-steps code {
+  display: block;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+  min-height: 38px;
+}
+.start-steps p {
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
 .eyebrow {
   gap: 9px;
   color: var(--accent);
@@ -776,6 +811,29 @@ footer {
   margin: 30px 0 12px;
   letter-spacing: -0.035em;
 }
+.install-steps {
+  list-style: none;
+  margin: 20px 0 24px;
+  padding: 0;
+}
+.install-steps li {
+  border-top: 1px solid var(--line);
+  padding: 17px 0 20px;
+  min-width: 0;
+}
+.install-steps h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.install-steps p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 7px 0 12px;
+}
+.install-steps .codeblock pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .toc {
   align-self: start;
   position: sticky;
@@ -1018,8 +1076,18 @@ footer {
   .principles,
   .directory,
   .play,
-  .docs {
+  .docs,
+  .start-steps {
     grid-template-columns: 1fr;
+  }
+  .start-flow {
+    padding: 29px 0;
+  }
+  .start-steps {
+    gap: 18px;
+  }
+  .start-steps code {
+    min-height: 0;
   }
   .cards {
     gap: 13px;

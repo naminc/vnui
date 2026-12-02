@@ -11,11 +11,13 @@ export const paths = [
   "components",
   ...catalog.map((r) => "components/" + r[0]),
 ];
-const pack = "pnpm install\npnpm registry\ncd packages/cli\nnpm pack";
-const install =
-  "npm install --save-dev /path/to/naminc-vnui-0.1.3.tgz\nnpx --no-install vnui init\nnpx --no-install vnui add phone-input";
-const publicInstall =
-  "npx @naminc/vnui@latest init\nnpx @naminc/vnui@latest list\nnpx @naminc/vnui@latest add phone-input";
+const phoneExample = `import { useState } from "react";
+import { PhoneInput } from "./components/vnui/components/phone-input";
+
+export function App() {
+  const [phone, setPhone] = useState("");
+  return <PhoneInput value={phone} onValueChange={setPhone} />;
+}`;
 function title(key: string, vi: boolean) {
   return (
     entry(key.split("/")[1])?.[vi ? 2 : 1] ??
@@ -44,7 +46,7 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
   const sections = row
     ? ["preview", "installation", "variants", "api", "accessibility"]
     : segment === "installation"
-      ? ["requirements", "package", "install"]
+      ? ["requirements", "package", "configuration"]
       : segment === "cli"
         ? ["commands", "configuration"]
         : segment === "components"
@@ -57,8 +59,7 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
     api: "API",
     accessibility: tr("Accessibility", "Trợ năng"),
     requirements: tr("Requirements", "Yêu cầu"),
-    package: tr("Install from npm", "Cài từ npm"),
-    install: tr("Local archive", "Gói cục bộ"),
+    package: tr("Quick start", "Bắt đầu nhanh"),
     commands: tr("Commands", "Các lệnh"),
     configuration: tr("Configuration", "Cấu hình"),
     directory: tr("Components", "Thành phần"),
@@ -84,6 +85,12 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
               vi={vi}
               code={`'use client';\nimport { ${rec.name} } from "@/components/vnui/components/${row[0]}";\n\nexport default function Example() {\n  return <${rec.name} ${rec.props} />;\n}`}
             />
+            <p>
+              {tr(
+                "The Code tab uses the common @/* alias. Import the copied file from the directory in vnui.json if your app uses a different path.",
+                "Tab Code dùng alias @/* phổ biến. Hãy nhập file đã cài từ thư mục ghi trong vnui.json nếu project của bạn dùng đường dẫn khác.",
+              )}
+            </p>
             {heading("installation")}
             <p>
               <Link className="under" href={root + "/installation"}>
@@ -124,6 +131,52 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
                 </tr>
               </thead>
               <tbody>
+                {row[0] !== "vietqr" && (
+                  <>
+                    <tr>
+                      <td>
+                        <code>value, defaultValue</code>
+                      </td>
+                      <td>
+                        <code>{rec.valueType}</code>
+                      </td>
+                      <td>
+                        {tr(
+                          "Controlled value or initial uncontrolled value.",
+                          "Giá trị có kiểm soát hoặc giá trị khởi tạo không kiểm soát.",
+                        )}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>onValueChange</code>
+                      </td>
+                      <td>
+                        <code>(value) =&gt; void</code>
+                      </td>
+                      <td>
+                        {tr(
+                          "Receives the next value; connect it to form state or React Hook Form Controller.",
+                          "Nhận giá trị mới; nối với state biểu mẫu hoặc Controller của React Hook Form.",
+                        )}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>label, name, disabled, className</code>
+                      </td>
+                      <td>
+                        <code>string, string, boolean, string</code>
+                      </td>
+                      <td>
+                        {tr(
+                          "Visible label, form name, disabled state and CSS class.",
+                          "Nhãn hiển thị, tên trường, trạng thái tắt và lớp CSS.",
+                        )}
+                      </td>
+                    </tr>
+                  </>
+                )}
                 {rec.rows.map((r) => (
                   <tr key={r[0]}>
                     <td>
@@ -150,11 +203,17 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
             </p>
             {heading("accessibility")}
             <p>
-              {tr(
-                "Each control has a visible label. Use Tab to move between controls. Searchable selectors accept typing, arrow keys, Enter and Escape. Native date fields follow the keyboard conventions of your browser.",
-                "Mỗi trường có nhãn hiển thị. Dùng Tab để di chuyển. Với danh sách tìm kiếm, nhập từ khóa, dùng phím mũi tên, Enter và Escape. Trường ngày dùng phím theo trình duyệt.",
-              )}
+              {row[0] === "vietqr"
+                ? tr(
+                    "The generated image has an accessible description. Download links are keyboard reachable.",
+                    "Ảnh QR có mô tả cho công cụ trợ năng. Có thể dùng bàn phím để đến liên kết tải.",
+                  )
+                : tr(
+                    "Fields have visible labels and keyboard focus. Searchable selectors support typing, arrow keys, Enter and Escape; date controls use browser keyboard behavior.",
+                    "Các trường có nhãn hiển thị và có thể lấy focus bằng bàn phím. Ô chọn tìm kiếm hỗ trợ nhập, phím mũi tên, Enter và Escape; ô ngày dùng phím theo trình duyệt.",
+                  )}
             </p>
+            <p>{rec.feedback[vi ? 1 : 0]}</p>
           </>
         ) : segment === "components" ? (
           <>
@@ -173,27 +232,82 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
             {heading("requirements")}
             <p>
               {tr(
-                "Use Node.js 22.14 or later and a React 19 TypeScript app with CSS imports and an ES2020 or newer target.",
-                "Dùng Node.js từ 22.14 và ứng dụng React 19 với TypeScript, hỗ trợ nhập CSS và target từ ES2020.",
+                "Start in an existing React 19 and TypeScript app with CSS imports, an ES2020 or newer target, and Node.js 22.14 or newer for the CLI.",
+                "Bắt đầu trong ứng dụng React 19 và TypeScript có hỗ trợ nhập CSS, target từ ES2020 và Node.js từ 22.14 để chạy CLI.",
+              )}
+            </p>
+            <p>
+              {tr(
+                "Tailwind CSS and shadcn/ui are optional. Installed components include their own stylesheet.",
+                "Tailwind CSS và shadcn/ui là tùy chọn. Component đã cài có sẵn stylesheet.",
               )}
             </p>
             {heading("package")}
             <p>
               {tr(
-                "@naminc/vnui is public on npm. Run these commands in your app. The CLI copies editable source into your project and installs the required dependencies.",
-                "@naminc/vnui đã phát hành công khai trên npm. Chạy các lệnh sau trong ứng dụng. CLI sao chép mã nguồn để bạn chỉnh sửa và cài các phụ thuộc cần thiết.",
+                "Run these commands from your app root. @naminc/vnui provides the vnui installer; it copies source into your project.",
+                "Chạy các lệnh sau từ thư mục gốc của ứng dụng. Gói @naminc/vnui cung cấp CLI vnui để chép source vào project.",
               )}
             </p>
-            <Code text={publicInstall} />
-            {heading("install")}
+            <ol className="install-steps">
+              <li>
+                <h3>
+                  {tr(
+                    "1. Initialize the destination",
+                    "1. Khởi tạo đường dẫn cài",
+                  )}
+                </h3>
+                <p>
+                  {tr(
+                    "The CLI creates vnui.json and resolves any existing TypeScript or shadcn component alias.",
+                    "CLI tạo vnui.json và xác định alias component TypeScript hoặc shadcn nếu có.",
+                  )}
+                </p>
+                <Code text="npx @naminc/vnui@latest init" />
+              </li>
+              <li>
+                <h3>{tr("2. Add a component", "2. Thêm component")}</h3>
+                <p>
+                  {tr(
+                    "This copies Phone Input and its shared files. Run list to see all eight component names.",
+                    "Lệnh này chép Phone Input và các file dùng chung. Chạy list để xem tên của cả tám component.",
+                  )}
+                </p>
+                <Code text="npx @naminc/vnui@latest add phone-input" />
+              </li>
+              <li>
+                <h3>{tr("3. Import and render", "3. Nhập và sử dụng")}</h3>
+                <p>
+                  {tr(
+                    "In src/App.tsx, with the default src/components/vnui destination, import the copied file:",
+                    "Trong src/App.tsx, với đường dẫn mặc định src/components/vnui, nhập file đã được chép:",
+                  )}
+                </p>
+                <Code text={phoneExample} />
+              </li>
+            </ol>
             <p>
               {tr(
-                "For offline development, pack the CLI from this checkout. Replace the archive path with the file printed by npm pack.",
-                "Để phát triển cục bộ, đóng gói CLI từ kho mã này. Thay đường dẫn bằng tên tệp do npm pack in ra.",
+                'For a Next.js App Router file using state, add "use client"; as its first line. Adjust the import to match vnui.json if your alias or directory differs.',
+                'Với file Next.js App Router có dùng state, thêm "use client"; ở dòng đầu. Sửa đường dẫn import theo vnui.json nếu alias hoặc thư mục của bạn khác.',
               )}
             </p>
-            <Code text={pack} />
-            <Code text={install} />
+            {heading("configuration")}
+            <p>
+              {tr(
+                "The installed TypeScript, CSS and data belong to your app. Edit the source or the --vn-input, --vn-ink, --vn-border and --vn-focus CSS variables. Existing edited files require confirmation before replacement; use --overwrite only when intended. Pass --cwd to select another app directory.",
+                "TypeScript, CSS và dữ liệu sau khi cài thuộc ứng dụng của bạn. Chỉnh source hoặc các biến CSS --vn-input, --vn-ink, --vn-border và --vn-focus. CLI yêu cầu xác nhận trước khi thay file đã sửa; chỉ dùng --overwrite khi thật sự muốn ghi đè. Dùng --cwd để chọn thư mục ứng dụng khác.",
+              )}
+            </p>
+            <p>
+              {tr(
+                "If you moved a pnpm app after installing dependencies, run pnpm install in its new location before add. Maintainers can find local pack and repository setup in the contribution guide.",
+                "Nếu đã chuyển thư mục project pnpm sau khi cài dependency, chạy pnpm install tại vị trí mới trước khi dùng add. Người đóng góp có thể xem cách đóng gói cục bộ và thiết lập repo trong hướng dẫn đóng góp.",
+              )}{" "}
+              <a className="under" href="/contributing.txt">
+                {tr("Contribution guide", "Hướng dẫn đóng góp")}
+              </a>
+            </p>
           </>
         ) : segment === "cli" ? (
           <>
@@ -224,6 +338,17 @@ export function Document({ segment, vi }: { segment: string; vi: boolean }) {
               )}
             </p>
             {heading("start")}
+            <p>
+              {tr(
+                "In your existing app, initialize the CLI and add only the component you need. Import the copied source from the path in vnui.json.",
+                "Trong ứng dụng sẵn có, khởi tạo CLI và chỉ thêm component bạn cần. Nhập source đã cài từ đường dẫn trong vnui.json.",
+              )}
+            </p>
+            <Code
+              text={
+                "npx @naminc/vnui@latest init\nnpx @naminc/vnui@latest add phone-input"
+              }
+            />
             <div className="directory">
               {["installation", "components", "cli"].map((k) => (
                 <Link key={k} href={root + "/" + k}>

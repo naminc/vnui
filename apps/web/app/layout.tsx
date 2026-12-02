@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s · vn/ui",
   },
   description:
-    "Beautiful, open-source UI components built for Vietnamese applications. Powered by React, TypeScript, and Tailwind CSS.",
+    "Editable React and TypeScript UI components for Vietnamese applications. Install the source you need and make it your own.",
   keywords: [
     "vietnamese ui components",
     "vietnam ui library",
