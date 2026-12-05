@@ -1,10 +1,24 @@
 # vn/ui
 
+[![npm version](https://img.shields.io/npm/v/%40naminc%2Fvnui?style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@naminc/vnui)
+[![Validate](https://github.com/naminc/vnui/actions/workflows/check.yml/badge.svg)](https://github.com/naminc/vnui/actions/workflows/check.yml)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.14-43853D?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Website](https://img.shields.io/badge/Website-Next.js%2016-111111?style=flat-square&logo=next.js&logoColor=white)](https://vnui.vercel.app/)
+[![License](https://img.shields.io/badge/License-MIT-0A7?style=flat-square)](LICENSE)
+
 **Built for Vietnam. Made for developers.**
 
-Editable React and TypeScript components for Vietnamese applications. The `@naminc/vnui` npm package is a **source installer**: its `vnui` CLI copies the selected component, helpers, styles and local data into your app. Import the copied file from your project, not from `@naminc/vnui`.
+Beautiful, open-source React components for Vietnamese applications. Install only the components you need and edit the source in your own project. The `@naminc/vnui` package provides the `vnui` CLI and component registry; **it is a source installer, not a runtime component package**.
 
-[Documentation](https://vnui.vercel.app/docs/) · [Components](https://vnui.vercel.app/docs/components/) · [Vietnamese documentation](https://vnui.vercel.app/vi/docs/)
+[Website](https://vnui.vercel.app/) · [Documentation](https://vnui.vercel.app/docs/) · [Components](https://vnui.vercel.app/docs/components/) · [Tiếng Việt](https://vnui.vercel.app/vi/docs/)
+
+### Why vn/ui?
+
+- **Own the source.** The CLI copies typed components, helpers, CSS and local data into your app. Import from those files and customize them directly.
+- **Built for Vietnamese flows.** Phone numbers, VND amounts, addresses, banks, VietQR, tax codes, lunar dates and accent-insensitive search.
+- **Local first.** Components do not need an API key, account, database or request to a payment service to perform their core functions.
 
 ## Requirements
 
@@ -32,7 +46,7 @@ Use an existing React 19 and TypeScript project that supports CSS imports and ta
    }
    ```
 
-3. Start your app. The field formats the entered number as you type. The example was built and rendered in an independent React/TypeScript project using the `0.1.5` source installer.
+3. Start your app. The field formats the entered number as you type.
 
 `vnui init` writes `vnui.json` with the resolved source directory. The import above assumes the default `src/components/vnui` directory; adjust it if `vnui.json` points elsewhere. In a Next.js App Router client component, add `"use client";` as the first line. If your project has an `@/*` alias, you may instead import from `@/components/vnui/components/phone-input` when that matches your configured path.
 

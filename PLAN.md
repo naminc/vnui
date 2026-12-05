@@ -162,3 +162,8 @@ This file records completed milestones and the remaining release gates. Work in 
 - [x] After the patch, frozen install, formatting, lint, typecheck, 53 unit tests, the 32-page static build and all 54 Playwright checks across Chromium, Firefox and WebKit passed. The website release label remains at public `0.1.4`.
 - [x] After explicit release approval and npm browser authentication, published `@naminc/vnui@0.1.5`. npm `latest` resolves to `0.1.5`; the public SHA-1 `bb1749f1c333e95b2a8919e6c39410ce35fdbca8` matches the prepared 13-file archive, and public `npx @naminc/vnui@0.1.5 list` returns eight items. Annotated tag `v0.1.5` points to source commit `d59c70e1aa5ce73cf059b0778dee71366100ad81` and is pushed to origin. The website release label and both changelogs now show the published version.
 - [x] Installed the public `0.1.5` package in the independent Vite consumer: it resolved patched `cross-spawn@7.1.0`, built successfully and `npm audit` reported zero vulnerabilities. Release-label follow-up passed formatting, lint, typecheck, 53 unit tests, the 32-page static build and 54 Playwright tests across three engines. One concurrent unit-test run hit its 5-second CLI test timeout while lint/typecheck were busy; a standalone rerun passed all 53 in 2.55 seconds.
+
+## README presentation — 2026-12-06
+
+- [x] Added verified npm, CI, Node.js, React, TypeScript, website-stack and MIT badges to the repository README. Clarified that `@naminc/vnui` installs source, added a concise feature summary and kept the consumer quick start ahead of maintainer instructions.
+- [x] All seven badge images returned HTTP 200. `pnpm format:check` and `git diff --check` passed. This documentation-only change did not alter component or CLI behavior.
